@@ -23,6 +23,11 @@ async function main() {
 
   maybeSyncStores(db, config, log);
   setInterval(() => maybeSyncStores(db, config, log), 6 * 3600 * 1000).unref();
+  // Не даём бесплатному Render усыпить сервис: раз в 10 минут обращаемся к своему публичному адресу.
+  const selfUrl = process.env.PUBLIC_API_URL;
+  if (selfUrl && process.env.KEEP_ALIVE !== '0') {
+    setInterval(() => fetch(`${selfUrl.replace(/\/$/, '')}/api/health`).catch(() => {}), 10 * 60 * 1000).unref();
+  }
   const { bot, ai } = app.locals;
   bot.setup();
   log.info(`[ai] слотов ИИ: ${ai.status().length}${ai.configured() ? '' : ' — ключи не заданы, повар отвечает без ИИ (см. docs/AI_KEYS.md)'}`);
