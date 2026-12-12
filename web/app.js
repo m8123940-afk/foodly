@@ -2,6 +2,9 @@
 import { initTelegram, setBackButton } from './lib/tg.js';
 import { initState, subscribe, openShoppingCount } from './lib/state.js';
 import { installImageFallback } from './lib/ui.js';
+import { installWikiPhotos } from './lib/wikiphoto.js';
+import { RECIPE_BY_ID } from './shared/recipes.js';
+import { get as getState } from './lib/state.js';
 import { prewarm } from './lib/api.js';
 import { icon } from './icons.js';
 import * as home from './views/home.js';
@@ -127,6 +130,7 @@ subscribe((k) => { if (k === 'shopping' || k === '*') renderTabbar(current?.rout
 function boot() {
   initTelegram();
   installImageFallback();
+  installWikiPhotos({ enabled: () => getState().settings?.wikiPhotos !== false, getRecipe: (id) => RECIPE_BY_ID[id] });
   initState();
   render();
   prewarm();

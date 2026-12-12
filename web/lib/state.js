@@ -15,7 +15,7 @@ const DEFAULTS = {
   history: [], // [{ id, at }]
   settings: {
     noMeat: false, noFish: false, noPork: false, noAlcohol: false, exclude: [], staples: DEFAULT_STAPLES,
-    servings: null, radius: 3000, boughtToPantry: true,
+    servings: null, radius: 3000, boughtToPantry: true, wikiPhotos: true,
   },
   location: null, // { lat, lon, at, manual }
   plan: {

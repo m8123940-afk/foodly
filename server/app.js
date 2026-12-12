@@ -96,8 +96,8 @@ export function createApp({ db, config, log = console, fetchImpl = fetch, ai = c
       useDefaults: true,
       directives: {
         'script-src': ["'self'", 'https://telegram.org'],
-        'img-src': ["'self'", 'data:', 'blob:', 'https://www.themealdb.com', 'https://tile.openstreetmap.org', 'https://*.tile.openstreetmap.org'],
-        'connect-src': ["'self'", 'https://tiles.openfreemap.org', ...config.corsOrigins],
+        'img-src': ["'self'", 'data:', 'blob:', 'https://www.themealdb.com', 'https://upload.wikimedia.org', 'https://tile.openstreetmap.org', 'https://*.tile.openstreetmap.org'],
+        'connect-src': ["'self'", 'https://tiles.openfreemap.org', 'https://ru.wikipedia.org', 'https://en.wikipedia.org', ...config.corsOrigins],
         'worker-src': ["'self'", 'blob:'],
         'frame-ancestors': ["'self'", 'https://web.telegram.org', 'https://*.telegram.org'],
       },

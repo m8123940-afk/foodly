@@ -24,7 +24,7 @@ async def main():
         for i in ids:
             path = os.path.join(OUT, f'{i}.webp')
             if os.path.exists(path) and not force: continue
-            d = await page.evaluate('([i]) => window.renderDish(i, 480, "image/webp", 0.8)', [i])
+            d = await page.evaluate('([i]) => window.renderDish(i, 560, "image/webp", 0.8)', [i])
             open(path, 'wb').write(base64.b64decode(d.split(',')[1]))
             done += 1
         print('готово', done, 'из', len(ids))

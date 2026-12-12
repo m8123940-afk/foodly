@@ -69,7 +69,7 @@ services:
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.themealdb.com https://tile.openstreetmap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://*.onrender.com https://tiles.openfreemap.org; worker-src 'self' blob:; frame-ancestors https://web.telegram.org https://*.telegram.org 'self'"
+        value: "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.themealdb.com https://upload.wikimedia.org https://tile.openstreetmap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://*.onrender.com https://tiles.openfreemap.org https://ru.wikipedia.org https://en.wikipedia.org; worker-src 'self' blob:; frame-ancestors https://web.telegram.org https://*.telegram.org 'self'"
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
@@ -80,6 +80,9 @@ services:
         name: Cache-Control
         value: public, max-age=31536000, immutable
       - path: /img/dish/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /img/ing/*
         name: Cache-Control
         value: public, max-age=604800
       - path: /vendor/*

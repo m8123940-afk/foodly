@@ -48,15 +48,37 @@ export function render(el, { params, query, nav }) {
     <div class="pad"><div class="skeleton" style="height:28px;width:70%;margin:18px 0 10px"></div><div class="skeleton" style="height:16px;width:50%"></div></div>`;
   let alive = true;
   let unsub = null;
-  loadRecipe(base.id).then((r) => { if (alive) unsub = mount(el, r, { query, nav }); }).catch(() => {
+  const fail = (ic, title, text) => {
     if (!alive) return;
-    el.innerHTML = topbar(base.title) + emptyState({ ic: 'wifi-off', title: 'Не удалось загрузить рецепт', text: 'Проверьте интернет и попробуйте ещё раз.', actions: '<button class="btn btn-primary" onclick="location.reload()">Повторить</button>' });
+    el.innerHTML = topbar(base.title) + emptyState({ ic, title, text, actions: '<button class="btn btn-primary" onclick="location.reload()">Повторить</button>' });
+  };
+  loadRecipe(base.id).then((r) => {
+    if (!alive) return;
+    try { unsub = mount(el, r, { query, nav }); } catch (e) {
+      console.error('recipe mount', base.id, e);
+      fail('alert-circle', 'Ошибка при показе рецепта', 'Это ошибка приложения, а не интернета. Мы уже знаем, где искать.');
+    }
+  }).catch((e) => {
+    console.error('recipe load', base.id, e);
+    // Честно различаем причины: нет сети, нет файла с рецептом на сервере, прочее.
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) fail('wifi-off', 'Нет интернета', 'Подключитесь к сети и попробуйте ещё раз.');
+    else if (/\b404\b/.test(String(e?.message))) fail('alert-circle', 'Рецепт не найден на сервере', 'Файл с этим рецептом не загружен на сервер. Нужно обновить приложение на Render.');
+    else fail('wifi-off', 'Не удалось загрузить рецепт', 'Сервер не ответил. Попробуйте ещё раз через минуту.');
   });
   return () => { alive = false; unsub?.(); };
 }
 
 function mount(el, r, { query, nav }) {
   pushHistory(r.id);
+  // подпись под фото из Википедии: откуда, ссылка на автора и лицензию
+  el.addEventListener('wikiphoto', (e) => {
+    if (!e.target.closest('.recipe-hero')) return;
+    import('../lib/wikiphoto.js').then(({ fileUrl }) => {
+      const ph = e.detail; const cr = el.querySelector('[data-hero-credit]'); const bd = el.querySelector('[data-hero-badge]');
+      if (bd) bd.textContent = 'Фото: Википедия';
+      if (cr) { cr.hidden = false; cr.innerHTML = `Фото из статьи «<a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.title)}</a>» (Википедия). <a href="${esc(fileUrl(ph))}" target="_blank" rel="noopener">Автор и лицензия</a>. Иллюстрация блюда, не фото по этому рецепту.`; }
+    });
+  });
   const st = {
     servings: Number(query.get('s')) || (r.unit ? r.servings : get().settings.servings) || r.servings,
     tab: query.get('tab') === 'steps' ? 'steps' : 'ing',
@@ -69,7 +91,8 @@ function mount(el, r, { query, nav }) {
     ${topbar(r.title, { actions: `
       <button class="icon-btn fav ${isFavorite(r.id) ? 'on' : ''}" aria-pressed="${isFavorite(r.id)}" aria-label="В избранное">${icon('bookmark', 20)}</button>
       <button class="icon-btn share" aria-label="Поделиться">${icon('share', 20)}</button>` })}
-    <div class="recipe-hero">${mealImg(r, '', 'large', true)}<button class="hero-3d" data-3d aria-label="Посмотреть блюдо в 3D">${icon('rotate-3d', 18)}<span>3D</span></button></div>
+    <div class="recipe-hero">${mealImg(r, '', 'large', true)}<button class="hero-3d" data-3d aria-label="Посмотреть блюдо в 3D">${icon('rotate-3d', 18)}<span>3D</span></button><span class="hero-badge" data-hero-badge>3D-модель по составу</span></div>
+    <p class="hero-credit" data-hero-credit hidden></p>
     <div class="recipe-head">
       <h1 class="title-serif">${esc(r.title)}</h1>
       <div class="meta">

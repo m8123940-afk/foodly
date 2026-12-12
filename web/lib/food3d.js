@@ -3,6 +3,7 @@
 // каждый кусок занимает круг на поверхности, новый кусок ставится только туда, где он ни с чем не пересекается.
 // Работает и в браузере, и в Node (без текстур) — так тесты проверяют все рецепты.
 import * as THREE from '../vendor/three/three.min.js';
+import { buildDessert } from './dessert3d.js';
 
 const HAS_DOM = typeof document !== 'undefined';
 
@@ -60,7 +61,8 @@ const speckTex = (key, base, specks, n = 500, size = 2) => canvasTex(key, 256, 2
   for (let i = 0; i < n; i++) { g.fillStyle = r.pick(specks); g.globalAlpha = 0.25 + r() * 0.6; g.beginPath(); g.arc(r() * w, r() * hh, size * (0.4 + r()), 0, 7); g.fill(); }
   g.globalAlpha = 1;
 });
-const woodTex = () => canvasTex('wood', 512, 512, (g, w, h) => {
+const woodTex = () => tagN(woodTex0(), 'wood');
+const woodTex0 = () => canvasTex('wood', 512, 512, (g, w, h) => {
   g.fillStyle = '#b8895a'; g.fillRect(0, 0, w, h);
   const r = rngFrom('wood');
   for (let i = 0; i < 140; i++) {
@@ -68,15 +70,18 @@ const woodTex = () => canvasTex('wood', 512, 512, (g, w, h) => {
     g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x / 60 + i) * 5 + r() * 1.5); g.stroke();
   }
 });
-const crumbTex = (base) => speckTex(`crumb${base}`, base, ['#fff6df', '#d9b98a', '#c9a372'], 900, 1.6);
-const searTex = (base) => canvasTex(`sear${base}`, 256, 256, (g, w, h) => {
+const tagN = (t, n) => { if (t) t.userData.n = n; return t; };
+const crumbTex = (base) => tagN(speckTex(`crumb${base}`, base, ['#fff6df', '#d9b98a', '#c9a372'], 900, 1.6), 'crumb');
+const searTex = (base) => tagN(searTex0(base), 'crust');
+const searTex0 = (base) => canvasTex(`sear${base}`, 256, 256, (g, w, h) => {
   g.fillStyle = base; g.fillRect(0, 0, w, h);
   const r = rngFrom(base);
   for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(40,18,8,${r() * 0.35})`; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 9, 0, 7); g.fill(); }
   for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,220,170,${r() * 0.12})`; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 4, 0, 7); g.fill(); }
 });
-const grillTex = (base) => canvasTex(`grill${base}`, 256, 256, (g, w, h) => {
-  g.drawImage(searTex(base).image, 0, 0);
+const grillTex = (base) => tagN(grillTex0(base), 'meat');
+const grillTex0 = (base) => canvasTex(`grill${base}`, 256, 256, (g, w, h) => {
+  g.drawImage(searTex0(base).image, 0, 0);
   g.strokeStyle = 'rgba(25,10,4,.75)'; g.lineWidth = 9;
   for (let i = -2; i < 8; i++) { g.beginPath(); g.moveTo(i * 44, 0); g.lineTo(i * 44 + 120, h); g.stroke(); }
 });
@@ -97,15 +102,80 @@ const citrusTex = (flesh, pith) => canvasTex(`cit${flesh}`, 256, 256, (g, w, h) 
   }
 });
 
+/* ---------- Рельеф: карта нормалей из карты высот ---------- */
+// drawHeight рисует оттенки серого (светлее = выше). Из них считается карта нормалей —
+// так поверхность получает микрорельеф (поры бисквита, корочка, волокна, глазурь), не добавляя полигонов.
+export function normalTex(key, w, h, drawHeight, { strength = 2, repeat = [1, 1] } = {}) {
+  if (!HAS_DOM) return null;
+  const k = `n:${key}`;
+  if (texCache.has(k)) return texCache.get(k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  drawHeight(g, w, h);
+  const src = g.getImageData(0, 0, w, h).data;
+  const out = g.createImageData(w, h); const d = out.data;
+  const H = (x, y) => src[(((y + h) % h) * w + ((x + w) % w)) * 4] / 255;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = (H(x + 1, y) - H(x - 1, y)) * strength; const dy = (H(x, y + 1) - H(x, y - 1)) * strength;
+    const l = Math.hypot(dx, dy, 1); const i = (y * w + x) * 4;
+    d[i] = (-dx / l * 0.5 + 0.5) * 255; d[i + 1] = (dy / l * 0.5 + 0.5) * 255; d[i + 2] = (1 / l * 0.5 + 0.5) * 255; d[i + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 8;
+  texCache.set(k, t);
+  return t;
+}
+const blobs = (g, w, h, seed, n, rMin, rMax, light = true, alpha = 0.5) => {
+  const r = rngFrom(seed);
+  for (let i = 0; i < n; i++) {
+    const x = r() * w; const y = r() * h; const rad = rMin + r() * (rMax - rMin);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    const v = light ? 255 : 0; gr.addColorStop(0, `rgba(${v},${v},${v},${alpha * (0.4 + r() * 0.6)})`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`);
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+};
+/** Готовые карты рельефа. */
+export const NMAP = {
+  // поры бисквита и мякиша: много мелких ямок
+  crumb: () => normalTex('crumb', 256, 256, (g, w, h) => { blobs(g, w, h, 'cr1', 1400, 1, 4, false, 0.7); blobs(g, w, h, 'cr2', 300, 2, 6, true, 0.3); }, { strength: 3.2, repeat: [2, 2] }),
+  // корочка: бугры и трещинки
+  crust: () => normalTex('crust', 256, 256, (g, w, h) => { blobs(g, w, h, 'cu1', 220, 6, 22, true, 0.5); blobs(g, w, h, 'cu2', 500, 1, 4, false, 0.5); const r = rngFrom('cuc'); g.strokeStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 26; i++) { g.lineWidth = 0.6 + r() * 1.4; g.beginPath(); let x = r() * w; let y = r() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 26; y += (r() - 0.5) * 26; g.lineTo(x, y); } g.stroke(); } }, { strength: 2.6 }),
+  // жареное мясо: волокна + обжарка
+  meat: () => normalTex('meat', 256, 256, (g, w, h) => { const r = rngFrom('mt'); for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 255 : 0},.18)`; g.lineWidth = 1 + r() * 3; const y = r() * h; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x / 30 + i) * 3); g.stroke(); } blobs(g, w, h, 'mt2', 160, 3, 12, true, 0.35); }, { strength: 2.4 }),
+  // мелкие точки кожицы фруктов/овощей
+  skin: () => normalTex('skin', 256, 256, (g, w, h) => blobs(g, w, h, 'sk', 900, 0.6, 2.2, false, 0.6), { strength: 1.1, repeat: [2, 2] }),
+  // крем и глазурь: мягкие волны от лопатки
+  cream: () => normalTex('cream', 256, 256, (g, w, h) => { const r = rngFrom('cm'); for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(255,255,255,${0.08 + r() * 0.12})`; g.lineWidth = 6 + r() * 14; g.beginPath(); const y = r() * h; g.moveTo(-10, y); g.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 60, w * 0.6, y + (r() - 0.5) * 60, w + 10, y + (r() - 0.5) * 30); g.stroke(); } }, { strength: 1.4 }),
+  // рисинки, крупа
+  grain: () => normalTex('grain', 256, 256, (g, w, h) => { const r = rngFrom('gr'); for (let i = 0; i < 700; i++) { g.save(); g.translate(r() * w, r() * h); g.rotate(r() * 6.28); g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(0, 0, 5, 1.8, 0, 0, 7); g.fill(); g.restore(); } }, { strength: 2.2, repeat: [3, 3] }),
+  // дерево: волокна
+  wood: () => normalTex('woodn', 512, 512, (g, w, h) => { const r = rngFrom('wd'); for (let i = 0; i < 200; i++) { const y = r() * h; g.strokeStyle = `rgba(0,0,0,${0.06 + r() * 0.12})`; g.lineWidth = 0.6 + r() * 2; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x / 60 + i) * 5); g.stroke(); } }, { strength: 1.6 }),
+  // ткань: переплетение нитей
+  linen: () => normalTex('linen', 256, 256, (g, w, h) => { const r = rngFrom('ln'); for (let y = 0; y < h; y += 4) { g.fillStyle = `rgba(255,255,255,${0.12 + r() * 0.1})`; g.fillRect(0, y, w, 2); } for (let x = 0; x < w; x += 4) { g.fillStyle = `rgba(0,0,0,${0.1 + r() * 0.1})`; g.fillRect(x, 0, 2, h); } }, { strength: 1.3, repeat: [6, 6] }),
+  // глазурь керамики: едва заметная «апельсиновая корка»
+  glaze: () => normalTex('glaze', 256, 256, (g, w, h) => blobs(g, w, h, 'gl', 300, 4, 14, true, 0.25), { strength: 0.6, repeat: [2, 2] }),
+  // жидкость: лёгкая рябь
+  ripple: () => normalTex('ripple', 256, 256, (g, w, h) => { for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(255,255,255,${0.05 + i * 0.01})`; g.lineWidth = 6; g.beginPath(); g.arc(w / 2, h / 2, 12 + i * 14, 0, 7); g.stroke(); } blobs(g, w, h, 'rp', 40, 8, 30, true, 0.15); }, { strength: 0.8 }),
+  // камень/сланец
+  stone: () => normalTex('stone', 512, 512, (g, w, h) => { blobs(g, w, h, 'st1', 500, 4, 30, true, 0.25); blobs(g, w, h, 'st2', 500, 4, 30, false, 0.25); }, { strength: 1.2, repeat: [2, 2] }),
+};
+
 /* ---------- Материалы ---------- */
 const matCache = new Map();
 function mat(color, o = {}) {
-  const key = `${color}|${JSON.stringify(o)}`;
+  const key = `${color}|${JSON.stringify(o, (k, v) => (v && v.isTexture ? v.uuid : v))}`;
   if (matCache.has(key)) return matCache.get(key);
-  const { tex, physical, ...rest } = o;
-  const M = physical || ['clearcoat', 'clearcoatRoughness', 'transmission', 'sheen', 'thickness', 'ior'].some((x) => x in rest) ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+  const { tex, physical, nmap, nscale = 1, rmap, ...rest } = o;
+  const M = physical || ['clearcoat', 'clearcoatRoughness', 'transmission', 'sheen', 'thickness', 'ior', 'iridescence'].some((x) => x in rest) ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
   const m = new M({ color, roughness: 0.55, metalness: 0, ...rest });
   if (tex) m.map = tex;
+  const auto = !nmap && nmap !== false && tex?.userData?.n && NMAP[tex.userData.n];
+  if (auto) { m.normalMap = auto(); m.normalScale = new THREE.Vector2(nscale, nscale); }
+  if (nmap) { m.normalMap = nmap; m.normalScale = new THREE.Vector2(nscale, nscale); }
+  if (rmap) m.roughnessMap = rmap;
+  if (m.sheen) { m.sheenColor = new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.5); m.sheenRoughness = 0.6; }
   matCache.set(key, m);
   return m;
 }
@@ -530,7 +600,7 @@ function leafShape(len, wid, serr = 0) {
 /** Строит один кусок продукта. Возвращает { obj, r (радиус следа), h (высота) }. Нижняя точка — y=0. */
 export function piece(k, rng, scale = 1) {
   const v = visualOf(k); const s = scale; const c = v.c; const c2 = v.c2 || c;
-  const fresh = (col, o = {}) => mat(col, { roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.4, ...o });
+  const fresh = (col, o = {}) => mat(col, { roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.4, nmap: NMAP.skin() || undefined, nscale: 0.6, ...o });
   const g = new THREE.Group();
   const add = (o) => { g.add(o); return o; };
   let r = 0.1 * s; let h = 0.05 * s;
@@ -570,11 +640,30 @@ export function piece(k, rng, scale = 1) {
       r = a * 0.75; h = a * 0.95; break;
     }
     case 'chunk': {
+      // кусок мяса: скруглённый неровный брусок, корочка темнее на рёбрах (цвет по вершинам)
       const a = 0.11 * s * (0.85 + rng() * 0.35);
-      const geo = cg(`chunk${k}${Math.round(a * 1000)}`, () => { const gg = new THREE.IcosahedronGeometry(a, 3); gg.scale(1.15, 0.72, 0.95); return displace(gg, a * 0.16, 9, a * 31); });
-      const o = add(mesh(geo, mat('#ffffff', { roughness: 0.62, tex: searTex(c) || undefined, color: HAS_DOM ? '#ffffff' : c, clearcoat: 0.25, clearcoatRoughness: 0.6 })));
-      o.position.y = a * 0.66; o.rotation.y = rng() * 6.28;
-      r = a * 1.12; h = a * 1.35; break;
+      const seed = Math.floor(rng() * 4);
+      const geo = cg(`chunk2${k}${Math.round(a * 1000)}${seed}`, () => {
+        const gg = new THREE.BoxGeometry(a * 1.5, a * 1.0, a * 1.25, 8, 6, 8);
+        const p = gg.attributes.position; const v3 = new THREE.Vector3(); const col = [];
+        const base = new THREE.Color(c); const dark = base.clone().multiplyScalar(0.62).lerp(new THREE.Color('#5a2a12'), 0.25); const light = base.clone().lerp(new THREE.Color('#e8a27a'), 0.18);
+        for (let i = 0; i < p.count; i++) {
+          v3.fromBufferAttribute(p, i);
+          const n = v3.clone().normalize(); const len = v3.length();
+          v3.lerp(n.multiplyScalar(len), 0.45); // скругляем углы
+          const nz = noise3(v3.x * 22 + seed, v3.y * 22, v3.z * 22) + 0.5 * noise3(v3.x * 55, v3.y * 55 + seed, v3.z * 55);
+          v3.multiplyScalar(1 + nz * 0.09);
+          p.setXYZ(i, v3.x, v3.y, v3.z);
+          const edge = Math.min(1, (Math.abs(v3.x) / (a * 0.75) + Math.abs(v3.y) / (a * 0.5) + Math.abs(v3.z) / (a * 0.62)) / 2.2);
+          const cc = light.clone().lerp(dark, THREE.MathUtils.clamp(edge * 0.7 + nz * 0.45 - 0.1, 0, 1));
+          col.push(cc.r, cc.g, cc.b);
+        }
+        gg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+        gg.computeVertexNormals(); return gg;
+      });
+      const o = add(mesh(geo, mat('#ffffff', { roughness: 0.5, vertexColors: true, clearcoat: 0.35, clearcoatRoughness: 0.5, nmap: NMAP.meat() || undefined, nscale: 1.6 })));
+      o.position.y = a * 0.5; o.rotation.set((rng() - 0.5) * 0.3, rng() * 6.28, (rng() - 0.5) * 0.3);
+      r = a * 0.95; h = a * 1.15; break;
     }
     case 'slab': {
       const L = 0.42 * s; const W = 0.26 * s; const T = 0.08 * s;
@@ -734,20 +823,30 @@ export function piece(k, rng, scale = 1) {
 
 /* ---------- Посуда ---------- */
 export { mat, mesh, lathe, canvasTex, displace, M as MATS, plate, bowl, board, glass, liquidSurface, sprinkle, roles, blendColor };
+// Посуда может быть в разном стиле (ляган, гжель, керамика…). Стиль задаёт table3d.js через setTableware.
+let TW = null; let CUR = null;
+export function setTableware(provider) { TW = provider; }
+export function currentTableware() { return CUR; }
+function vesselMat(kind, pts) { return (CUR && CUR.material && CUR.material(kind, pts)) || M.ceramic(); }
 function plate(R = 1.15) {
   const g = new THREE.Group();
-  const m = mesh(lathe([[0, 0], [R * 0.6, 0], [R * 0.66, 0.012], [R * 0.66, 0.04], [R * 0.86, 0.06], [R, 0.1], [R * 1.005, 0.11], [R * 0.97, 0.112], [R * 0.84, 0.075], [R * 0.66, 0.055], [0, 0.055]], 96), M.ceramic());
+  const pts = [[0, 0], [R * 0.6, 0], [R * 0.66, 0.012], [R * 0.66, 0.04], [R * 0.86, 0.06], [R, 0.1], [R * 1.005, 0.11], [R * 0.97, 0.112], [R * 0.84, 0.075], [R * 0.66, 0.055], [0, 0.055]];
+  const m = mesh(lathe(pts, 128), vesselMat('plate', pts));
   g.add(m);
-  return { obj: g, radius: R * 0.62, surface: () => 0.055, rim: R };
+  // профиль верхней поверхности — для физики (куски скатываются к центру, упираются в бортик)
+  const profile = [[R * 0.66, 0.055], [R * 0.84, 0.075], [R * 0.97, 0.112], [R * 1.005, 0.11], [R * 1.2, 0]];
+  return { obj: g, radius: R * 0.62, surface: () => 0.055, rim: R, profile, type: 'plate' };
 }
 function bowl(R = 0.95, depth = 0.55) {
   const g = new THREE.Group();
-  const m = mesh(lathe([[0, 0], [R * 0.42, 0], [R * 0.44, 0.03], [R * 0.75, depth * 0.35], [R * 0.97, depth], [R, depth + 0.012], [R * 0.95, depth + 0.012], [R * 0.72, depth * 0.38], [R * 0.4, 0.07], [0, 0.07]], 96), M.ceramic());
+  const pts = [[0, 0], [R * 0.42, 0], [R * 0.44, 0.03], [R * 0.75, depth * 0.35], [R * 0.97, depth], [R, depth + 0.012], [R * 0.95, depth + 0.012], [R * 0.72, depth * 0.38], [R * 0.4, 0.07], [0, 0.07]];
+  const m = mesh(lathe(pts, 128), vesselMat('bowl', pts));
   g.add(m);
   // радиус чаши на высоте y (внутренняя стенка) — чтобы куски не протыкали стенки
-  const innerAt = (y) => { const pts = [[0.07, R * 0.4], [depth * 0.38, R * 0.72], [depth, R * 0.95]]; if (y <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (y <= pts[i][0]) { const t = (y - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); return pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1]); } return pts[pts.length - 1][1]; };
+  const innerAt = (y) => { const pp = [[0.07, R * 0.4], [depth * 0.38, R * 0.72], [depth, R * 0.95]]; if (y <= pp[0][0]) return pp[0][1]; for (let i = 1; i < pp.length; i++) if (y <= pp[i][0]) { const t = (y - pp[i - 1][0]) / (pp[i][0] - pp[i - 1][0]); return pp[i - 1][1] + t * (pp[i][1] - pp[i - 1][1]); } return pp[pp.length - 1][1]; };
   const floorAt = (d) => { if (d <= R * 0.4) return 0.07; for (let y = 0.07; y <= depth; y += 0.005) if (innerAt(y) >= d) return y; return depth; };
-  return { obj: g, radius: R * 0.4, depth, innerAt, floorAt, surface: () => 0.07 };
+  const profile = [[R * 0.4, 0.07], [R * 0.72, depth * 0.38], [R * 0.95, depth + 0.012], [R * 1.0, depth + 0.012], [R * 1.2, 0]];
+  return { obj: g, radius: R * 0.4, depth, innerAt, floorAt, surface: () => 0.07, rim: R, profile, type: 'bowl' };
 }
 function board(W = 2.4, D = 1.5) {
   const g = new THREE.Group();
@@ -755,8 +854,8 @@ function board(W = 2.4, D = 1.5) {
   shape.moveTo(-W / 2 + r, -D / 2); shape.lineTo(W / 2 - r, -D / 2); shape.quadraticCurveTo(W / 2, -D / 2, W / 2, -D / 2 + r); shape.lineTo(W / 2, D / 2 - r); shape.quadraticCurveTo(W / 2, D / 2, W / 2 - r, D / 2); shape.lineTo(-W / 2 + r, D / 2); shape.quadraticCurveTo(-W / 2, D / 2, -W / 2, D / 2 - r); shape.lineTo(-W / 2, -D / 2 + r); shape.quadraticCurveTo(-W / 2, -D / 2, -W / 2 + r, -D / 2);
   const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
   geo.rotateX(-Math.PI / 2); geo.translate(0, 0.015, 0);
-  g.add(mesh(geo, M.wood()));
-  return { obj: g, shape: 'rect', halfX: W / 2 - 0.12, halfZ: D / 2 - 0.12, radius: Math.hypot(W, D) / 2, surface: () => 0.1 };
+  g.add(mesh(geo, (CUR && CUR.material && CUR.material('board')) || M.wood()));
+  return { obj: g, shape: 'rect', halfX: W / 2 - 0.12, halfZ: D / 2 - 0.12, radius: Math.hypot(W, D) / 2, surface: () => 0.1, rim: Math.hypot(W, D) / 2, type: 'board', W, D };
 }
 function glass(kind) {
   const g = new THREE.Group();
@@ -812,12 +911,14 @@ function grainMound(group, layout, k, cx, cz, R, H, rng, mix = [], tint = null) 
   const y0 = layout.surface(cx, cz);
   base.position.set(cx, y0, cz); group.add(base);
   const long = k === 'basmati' || k === 'rice' || k === 'sushi_rice' || k === 'arborio';
-  const gsz = long ? 0.018 : 0.014;
+  const gsz = long ? 0.024 : 0.017;
   const geo = cg(`grain${k}`, () => { if (long) { const gg = new THREE.CapsuleGeometry(gsz * 0.42, gsz * (k === 'basmati' ? 2.4 : 1.5), 3, 8); gg.rotateZ(Math.PI / 2); return gg; } const gg = new THREE.IcosahedronGeometry(gsz * 0.6, 1); if (k === 'buckwheat') gg.scale(1, 1.2, 1); return gg; });
   const N = Math.round(R * R * 2600);
-  const im = new THREE.InstancedMesh(geo, mat(v.c, { roughness: 0.32, clearcoat: k === 'sushi_rice' || long ? 0.5 : 0.2, sheen: 0.3 }), N);
+  const im = new THREE.InstancedMesh(geo, mat(v.c, { roughness: 0.28, clearcoat: tint ? 0.9 : k === 'sushi_rice' || long ? 0.5 : 0.2, sheen: 0.3 }), N);
+  // каждое зерно чуть своего оттенка — горка «живая»
+  const baseC = new THREE.Color(v.c); const tmpC = new THREE.Color();
   im.castShadow = true; im.receiveShadow = true;
-  const mixIM = mix.map(([mk]) => { const mv = visualOf(mk); return new THREE.InstancedMesh(cg('mixstrip', () => { const gg = new THREE.CapsuleGeometry(0.01, 0.09, 3, 6); gg.rotateZ(Math.PI / 2); return gg; }), mat(mv.c, { roughness: 0.4, clearcoat: 0.4 }), Math.ceil(N * 0.12)); });
+  const mixIM = mix.map(([mk]) => { const mv = visualOf(mk); return new THREE.InstancedMesh(cg('mixstrip2', () => { const gg = new THREE.BoxGeometry(0.11, 0.016, 0.016, 4, 1, 1); return displace(gg, 0.002, 40); }), mat(mv.c, { roughness: 0.3, clearcoat: 0.7 }), Math.ceil(N * 0.16)); });
   const mixCount = mixIM.map(() => 0);
   const o = new THREE.Object3D(); let n = 0;
   for (let i = 0; i < N; i++) {
@@ -828,8 +929,11 @@ function grainMound(group, layout, k, cx, cz, R, H, rng, mix = [], tint = null) 
     // зерно лежит по касательной к склону
     o.rotation.set((rng() - 0.5) * 0.8, rng() * 6.28, (rng() - 0.5) * 0.8 + Math.atan2(d, H * 2) * 0.5);
     o.updateMatrix();
-    const mi = mix.length && rng() < 0.12 ? Math.floor(rng() * mix.length) : -1;
+    let mi = mix.length && rng() < 0.12 ? Math.floor(rng() * mix.length) : -1;
+    if (mi >= 0 && mixCount[mi] >= mixIM[mi].instanceMatrix.count) mi = -1; // не выходим за размер буфера
     if (mi >= 0) { mixIM[mi].setMatrixAt(mixCount[mi]++, o.matrix); continue; }
+    tmpC.copy(baseC).offsetHSL((rng() - 0.5) * 0.02, (rng() - 0.5) * 0.1, (rng() - 0.5) * 0.08);
+    im.setColorAt(n, tmpC);
     im.setMatrixAt(n++, o.matrix);
   }
   im.count = n; group.add(im);
@@ -872,8 +976,14 @@ function liquidSurface(group, radius, y, color, o = {}) {
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i); const z = p.getZ(i); const d = Math.hypot(x, z) / radius; p.setY(i, d > 0.92 ? (d - 0.92) * 0.25 * radius : 0); } // мениск у стенки
   geo.computeVertexNormals();
-  const m = mesh(geo, mat(color, { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, transmission: o.clear ? 0.85 : 0, thickness: 0.4, transparent: !!o.clear, ior: 1.33, ...o.mat }));
+  const m = mesh(geo, mat(color, { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, transmission: o.clear ? 0.85 : 0, thickness: 0.4, transparent: !!o.clear, ior: 1.33, nmap: NMAP.ripple() || undefined, nscale: 0.35, ...o.mat }));
   m.position.y = y; m.castShadow = false; group.add(m);
+  if (o.fat) {
+    // капли жира на бульоне
+    const fr = rngFrom(color); const dg = new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2);
+    const dm = mat(new THREE.Color(color).lerp(new THREE.Color('#ffd27a'), 0.45).getStyle(), { roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.75 });
+    for (let i = 0; i < o.fat; i++) { const a = fr() * 6.28; const d = Math.sqrt(fr()) * radius * 0.85; const dd = mesh(dg, dm); dd.castShadow = false; dd.receiveShadow = false; dd.scale.setScalar(0.008 + fr() * fr() * 0.04); dd.position.set(Math.cos(a) * d, y + 0.002, Math.sin(a) * d); group.add(dd); }
+  }
   // «тело» жидкости в прозрачной посуде
   if (o.body) {
     const b = mesh(new THREE.CylinderGeometry(radius * 0.995, o.body.bottomR, y - o.body.base, 64, 1, true), mat(color, { roughness: 0.1, transmission: o.clear ? 0.8 : 0.15, thickness: 0.5, transparent: true, opacity: o.clear ? 0.9 : 0.94, side: THREE.DoubleSide }));
@@ -1005,6 +1115,7 @@ function blendColor(items, fallback) {
 export function buildDish(recipe) {
   const rng = rngFrom(recipe.id || recipe.title || 'dish');
   const kind = classify(recipe);
+  CUR = TW ? TW(recipe, kind) : null;
   const R = roles(recipe);
   const root = new THREE.Group(); root.name = 'dish';
   const layouts = [];
@@ -1013,7 +1124,8 @@ export function buildDish(recipe) {
   const put = (L, k, opts = {}, scale = 1) => {
     const p = piece(k, rng, scale * PS); if (!p) return null;
     const it = L.place(p.r, p.h, opts); if (!it) return null;
-    p.obj.position.set(it.x, it.y0, it.z); root.add(p.obj); usedKeys.add(k); p.obj.userData = { k, solid: true };
+    it.loose = true;
+    p.obj.position.set(it.x, it.y0, it.z); root.add(p.obj); usedKeys.add(k); p.obj.userData = { k, solid: true, loose: true, r: p.r, h: p.h, liquid: !!L.liquid };
     return it;
   };
   const scatter = (L, k, n, opts = {}, scale = 1) => { let c = 0; for (let i = 0; i < n; i++) if (put(L, k, opts, scale)) c++; return c; };
@@ -1023,9 +1135,14 @@ export function buildDish(recipe) {
     R.drizzles.slice(0, 1).forEach((x) => { drizzle(root, L, x.v.c, rng, area); usedKeys.add(x.k); });
     R.sprinkles.slice(0, 3).forEach((x) => { sprinkle(root, L, x.k, x.v.s === 'grated' ? 90 : x.v.s === 'herb' ? 40 : 120, rng, area); usedKeys.add(x.k); });
   };
-  const vessel = (v, y = 0) => { v.obj.position.y = y; v.obj.userData.vessel = true; root.add(v.obj); return v; };
+  const vessel = (v, y = 0) => { v.obj.position.y = y; v.obj.userData.vessel = true; v.obj.userData.info = { type: v.type, rim: v.rim, profile: v.profile, halfX: v.halfX, halfZ: v.halfZ, surface: v.surface ? v.surface(0, 0) : 0 }; root.add(v.obj); return v; };
 
-  switch (kind) {
+  // Десерты — отдельная детальная библиотека (торты, тарты, эклеры, мороженое…)
+  let dessertType = null;
+  if (recipe.cat === 'dessert' || (recipe.cat === 'baking' && /торт|пирожн|эклер|капкейк|маффин|печенье|тарт|рулет|штрудел|пончик|пахлав|вафл|чизкейк|брауни/.test(recipe.title.toLowerCase()))) {
+    dessertType = buildDessert({ recipe, rng, R, root, layouts, usedKeys, vessel, plate, bowl, glass, board, Layout, piece, mat, mesh, lathe, displace, cg, canvasTex, normalTex, NMAP, crumbTex, searTex, speckTex, HAS_DOM });
+  }
+  if (!dessertType) switch (kind) {
     case 'soup': case 'noodlesoup': {
       const v = vessel(bowl(1.05, 0.6));
       const lvl = v.depth * 0.8;
@@ -1036,7 +1153,7 @@ export function buildDish(recipe) {
       const col = blendColor([...liq, ...tint], '#d9a34a');
       if (R.dollops.some((x) => /sour_cream|cream|yogurt|suzma|matsoni/.test(x.k)) && /крем|пюре/.test(recipe.title.toLowerCase())) col.lerp(new THREE.Color('#f4ead2'), 0.5);
       const rad = v.innerAt(lvl);
-      liquidSurface(root, rad, lvl, `#${col.getHexString()}`, { mat: { roughness: 0.08 } });
+      liquidSurface(root, rad, lvl, `#${col.getHexString()}`, { mat: { roughness: 0.08 }, fat: /крем|пюре/.test(recipe.title.toLowerCase()) ? 0 : 60 });
       const L = new Layout({ radius: rad * 0.92, rng, surface: () => lvl - 0.025 });
       layouts.push(L); L.liquid = true;
       if (kind === 'noodlesoup' && (R.noodle || R.pasta)) noodleNest(root, L, (R.noodle || R.pasta).k, 0, 0, rad * 0.42, rng);
@@ -1050,7 +1167,7 @@ export function buildDish(recipe) {
       const v = vessel(plate(1.25)); const L = new Layout({ radius: v.radius * 1.32, rng, surface: v.surface }); layouts.push(L);
       const g = R.grain || { k: 'rice' };
       const mix = kind === 'plov' ? R.veg.filter((x) => /carrot/.test(x.k)).map((x) => [x.k]) : R.veg.slice(0, 2).filter((x) => ['strip', 'pea', 'cube', 'slice'].includes(x.v.s)).map((x) => [x.k]);
-      grainMound(root, L, g.k, 0, 0, 0.74, 0.4, rng, mix, kind === 'plov' ? '#ecc781' : null);
+      grainMound(root, L, g.k, 0, 0, 0.74, 0.4, rng, mix, kind === 'plov' ? '#e2b35e' : null);
       usedKeys.add(g.k); mix.forEach(([k]) => usedKeys.add(k));
       for (const x of R.protein.slice(0, 2)) scatter(L, x.k, countFor(x.g, 90, 3, 7), { onTop: true, layer: 2, maxD: 0.55 }, 0.85);
       if (kind === 'plov') { if (R.has('garlic')) put(L, 'garlic', { onTop: true, layer: 2, maxD: 0.3 }, 1.6); if (R.has('chickpeas')) scatter(L, 'chickpeas', 10, { onTop: true, layer: 3, maxD: 0.6 }); }
@@ -1312,7 +1429,7 @@ export function buildDish(recipe) {
     const isStew = kind === 'stew';
     const sauce = R.sauces[0] || (isStew ? { v: { c: R.dollops[0]?.v.c || '#a8541c' }, k: '_' } : null);
     // гарнир с одной стороны, белок — с другой, овощи — рядом
-    const sideG = R.grain || R.noodle || R.pasta || R.list.find((x) => x.k === 'potato' && x.g > 150 && /пюре|картоф/.test(title));
+    const sideG = R.grain || R.noodle || R.pasta || R.list.find((x) => x.k === 'potato' && x.g > 150 && /пюре/.test(title));
     let protC = [0.15, 0];
     if (sideG) {
       if (GRAINS.has(sideG.k)) grainMound(root, L, sideG.k, -0.38, 0.12, 0.38, 0.2, rng);
@@ -1451,8 +1568,17 @@ export function buildDish(recipe) {
   }
 
   // финальная нормализация: блюдо стоит на y=0, по центру
-  root.userData = { kind, layouts, used: [...usedKeys] };
-  return { group: root, kind, layouts, used: [...usedKeys] };
+  // страховка: если на посуде ничего не оказалось — выкладываем главные продукты рецепта
+  const foodCount = root.children.filter((c) => !c.userData?.vessel && (c.isMesh || c.isGroup || c.isInstancedMesh)).length;
+  if (foodCount === 0 && !kind.startsWith('drink')) {
+    const L = layouts[0] || new Layout({ radius: 0.7, rng, surface: () => 0.06 });
+    if (!layouts.length) layouts.push(L);
+    const main = [...(R.eggs ? [R.eggs] : []), ...R.protein, ...R.veg, ...R.fruit, ...R.nuts, ...R.list].filter((x, i, a) => a.findIndex((y) => y.k === x.k) === i).slice(0, 3);
+    main.forEach((x) => scatter(L, x.k === 'eggs' ? 'eggs' : x.k, x.k === 'eggs' ? 3 : 5, {}, 1));
+  }
+  const vesselInfo = root.children.find((c) => c.userData?.vessel)?.userData?.info || null;
+  root.userData = { kind, dessertType, layouts, used: [...usedKeys], style: CUR?.name || 'white', vessel: vesselInfo };
+  return { group: root, kind, dessertType, layouts, used: [...usedKeys], style: CUR?.name || 'white', vessel: vesselInfo };
 }
 
 /* ---------- Сцена-студия для просмотра и превью ---------- */
@@ -1462,7 +1588,10 @@ export function makeEnv(renderer) {
   const room = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: '#8c877e', side: THREE.BackSide }));
   env.add(room);
   const panel = (w, h, pos, intensity) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.97, 0.92).multiplyScalar(intensity) })); m.position.set(...pos); m.lookAt(0, 0, 0); env.add(m); };
-  panel(8, 4, [0, 5.9, 0], 3); panel(5, 5, [-9.9, 2, 3], 2); panel(4, 6, [9.9, 2, -2], 1.4); panel(6, 2, [0, 1, 9.9], 1);
+  panel(8, 4, [0, 5.9, 0], 3); panel(5, 5, [-9.9, 2, 3], 2); panel(4, 6, [9.9, 2, -2], 2.2); panel(6, 2, [0, 1, 9.9], 1);
+  // окно с переплётом — даёт живые блики на глазури, соусах и стекле
+  for (let i = 0; i < 3; i++) panel(1.6, 3.2, [9.85, 2.6, -3.6 + i * 1.8], 4.5);
+  const floorM = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ color: '#5a4636' })); floorM.rotation.x = -Math.PI / 2; floorM.position.y = -5.9; env.add(floorM);
   const pm = new THREE.PMREMGenerator(renderer);
   const tex = pm.fromScene(env, 0.04).texture;
   pm.dispose();
@@ -1473,17 +1602,19 @@ export function studio(renderer, { background = '#191715', floor = null } = {}) 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(background);
   scene.environment = makeEnv(renderer);
-  scene.environmentIntensity = 0.75;
-  const key = new THREE.DirectionalLight('#fff2e0', 2.4);
-  key.position.set(2.5, 5, 3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
-  Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 0.5, far: 15 });
-  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01; key.shadow.radius = 5;
+  scene.environmentIntensity = 0.55;
+  // ключевой свет — большое «окно» сбоку: мягкие тени, как на фуд-фото
+  const key = new THREE.DirectionalLight('#fff1de', 3.4);
+  key.position.set(3.2, 5.2, 2.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 0.5, far: 16 });
+  key.shadow.bias = -0.0003; key.shadow.normalBias = 0.012; key.shadow.radius = 7; key.shadow.blurSamples = 16;
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#d9e6ff', 0.9); rim.position.set(-3, 2.5, -3); scene.add(rim);
-  scene.add(new THREE.HemisphereLight('#fffaf0', '#a89a84', 0.35));
+  const fill = new THREE.DirectionalLight('#dfe8ff', 0.25); fill.position.set(-4, 3, 2); scene.add(fill);
+  const rim = new THREE.DirectionalLight('#ffe6c8', 1.6); rim.position.set(-2.5, 3, -4.5); scene.add(rim);
+  scene.add(new THREE.HemisphereLight('#fffaf0', '#6a5a44', 0.15));
   const tableTex = canvasTex('table', 1024, 1024, (g, w, h) => { g.fillStyle = '#4a3324'; g.fillRect(0, 0, w, h); const r = rngFrom('table'); for (let i = 0; i < 260; i++) { const y = r() * h; g.strokeStyle = `rgba(${r() > 0.5 ? '20,10,5' : '120,85,55'},${0.06 + r() * 0.16})`; g.lineWidth = 0.8 + r() * 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 24) g.lineTo(x, y + Math.sin(x / 90 + i) * 4); g.stroke(); } for (let i = 1; i < 4; i++) { g.fillStyle = 'rgba(10,5,2,.55)'; g.fillRect(0, (h / 4) * i - 2, w, 4); } }, [3, 3]);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshStandardMaterial({ color: floor || (tableTex ? '#ffffff' : '#4a3324'), map: tableTex || null, roughness: 0.55 }));
-  scene.fog = new THREE.Fog(background, 6, 14);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 96), new THREE.MeshStandardMaterial({ color: floor || (tableTex ? '#ffffff' : '#4a3324'), map: tableTex || null, roughness: 0.55 }));
+  scene.fog = new THREE.Fog(background, 7, 16);
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   return { scene, key, ground };
 }
@@ -1512,4 +1643,47 @@ export function frame(camera, obj, { pitch = 0.62, yaw = 0.5, pad = 1.18, focusF
 
 export function disposeTree(obj) {
   obj.traverse((o) => { if (o.isMesh && !o.geometry.userData.cached) { /* общие геометрии кешируются — не трогаем */ } });
+}
+
+/* ---------- Продукт отдельно (для карточек продуктов) ---------- */
+// Жидкости — в стеклянной банке, сыпучее и специи — горкой в пиале, крупы — зёрнами, остальное — кусочками на доске.
+export function buildProduct(k) {
+  const rng = rngFrom(`prod-${k}`);
+  const v = visualOf(k); const root = new THREE.Group(); const layouts = [];
+  const vessel = (o) => { o.obj.userData.vessel = true; root.add(o.obj); return o; };
+  if (['liquid', 'sauce', 'drizzle'].includes(v.s)) {
+    const g = vessel(glass(v.s === 'liquid' ? 'jar' : 'rocks'));
+    const lvl = g.top - 0.18; const rad = g.inner(lvl);
+    const clear = new THREE.Color(v.c).getHSL({}).l > 0.88;
+    liquidSurface(root, rad, lvl, v.c, { clear, body: { base: g.base, bottomR: g.inner(g.base) } });
+  } else if (GRAINS.has(k)) {
+    const b = vessel(bowl(0.75, 0.32));
+    const L = new Layout({ radius: 0.5, rng, surface: () => 0.18 }); layouts.push(L);
+    grainMound(root, L, k, 0, 0, 0.55, 0.2, rng);
+    void b;
+  } else if (['dust', 'seeds', 'grated', 'crumb', 'flakes', 'none', 'sprout', 'herb'].includes(v.s)) {
+    const b = vessel(bowl(0.7, 0.3));
+    const heap = mesh(displace(new THREE.SphereGeometry(0.5, 40, 16, 0, 6.29, 0, Math.PI / 2).scale(1, 0.45, 1), 0.02, 18), mat(v.c, { roughness: 0.9, nmap: NMAP.grain() || undefined, nscale: 1.2 }));
+    heap.position.y = 0.12; root.add(heap);
+    const L = new Layout({ radius: 0.45, rng, surface: () => 0.12 }); L.reserve(0, 0, 0.5, 0.25, { support: true, top: 0.23 }); layouts.push(L);
+    if (['herb', 'sprout', 'grated', 'seeds', 'flakes'].includes(v.s)) sprinkle(root, L, k, 160, rng, 0.45);
+    void b;
+  } else {
+    const B = vessel(board(1.25, 0.95));
+    const L = new Layout({ radius: B.radius, rng, surface: B.surface, shape: 'rect', halfX: B.halfX, halfZ: B.halfZ }); layouts.push(L);
+    const big = ['slab', 'fillet', 'egg', 'qegg', 'ribs', 'wing', 'sausage', 'bread', 'flatbread'].includes(v.s);
+    const n = big ? 2 : ['leaf', 'mushroom', 'wedge', 'floret'].includes(v.s) ? 4 : 6;
+    const sc = big ? 1.5 : ['leaf', 'herb'].includes(v.s) ? 3.2 : ['pea', 'bean', 'nut', 'berry', 'olive', 'clove'].includes(v.s) ? 2.6 : 2.1;
+    let placed = 0;
+    for (let i = 0; i < n * 2 && placed < n; i++) { const p = piece(k, rng, sc); if (!p) break; const it = L.place(p.r, p.h, { tries: 120 }); if (!it) continue; p.obj.position.set(it.x, it.y0, it.z); root.add(p.obj); placed++; }
+    if (!placed) { const p = piece(k, rng, 1.3); if (p) { p.obj.position.set(0, B.surface(), 0); root.add(p.obj); placed = 1; } }
+    if (!placed) {
+      // для формы нет отдельного куска (хлеб, лепёшка…) — показываем горку нужного цвета
+      root.remove(B.obj);
+      vessel(bowl(0.7, 0.3));
+      const heap = mesh(displace(new THREE.SphereGeometry(0.5, 40, 16, 0, 6.29, 0, Math.PI / 2).scale(1, 0.5, 1), 0.03, 6), mat(v.c, { roughness: 0.6, nmap: NMAP.crust() || undefined }));
+      heap.position.y = 0.12; root.add(heap);
+    }
+  }
+  return { group: root, kind: 'product', layouts };
 }

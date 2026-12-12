@@ -10,7 +10,7 @@ import { haptic } from '../lib/tg.js';
 import { startTimer, timers, onTimers } from '../lib/timer.js';
 import { pushHistory } from '../lib/state.js';
 
-const ACTION_LABEL = { chop: 'Нарезка', fry: 'Жарка', boil: 'Варка', simmer: 'Томление', bake: 'Духовка', mix: 'Смешивание', rest: 'Пауза', serve: 'Подача', prep: 'Подготовка' };
+const ACTION_LABEL = { chop: 'Нарезка', fry: 'Жарка', boil: 'Варка', simmer: 'Томление', bake: 'Духовка', mix: 'Смешивание', rest: 'Пауза', serve: 'Подача', prep: 'Подготовка', pour: 'Вливаем', blend: 'Блендер', grill: 'Гриль', knead: 'Замес', roll: 'Раскатка', season: 'Специи', shake: 'Шейкер', grate: 'Тёрка' };
 
 function stepIngredients(step, ings) {
   const t = step.t.toLowerCase();
@@ -28,7 +28,11 @@ export function render(el, { params, query, back }) {
   el.innerHTML = `<div class="cook"><div class="cook-loading">${icon('chef-hat', 32)}<p>Готовим кухню…</p></div></div>`;
   let cleanup = () => {};
   let alive = true;
-  loadRecipe(base.id).then((r) => { if (alive) cleanup = mount(el.querySelector('.cook'), r, { query, back }); });
+  const fail = (text) => { if (alive) el.querySelector('.cook').innerHTML = `<div class="cook-loading">${icon('alert-circle', 32)}<p>${text}</p><button class="btn btn-primary" onclick="location.reload()">Повторить</button></div>`; };
+  loadRecipe(base.id).then((r) => {
+    if (!alive) return;
+    try { cleanup = mount(el.querySelector('.cook'), r, { query, back }) || (() => {}); } catch (e) { console.error('cook mount', e); fail('Ошибка приложения при запуске готовки.'); }
+  }).catch((e) => { console.error('cook load', e); fail(navigator.onLine === false ? 'Нет интернета.' : 'Не удалось загрузить рецепт с сервера.'); });
   return () => { alive = false; cleanup(); document.body.classList.remove('no-tabbar', 'cook-mode'); };
 }
 
@@ -112,7 +116,7 @@ function mount(root, r, { query, back }) {
     root.querySelectorAll('[data-p]').forEach((p, i) => { p.className = i < st.i ? 'done' : i === st.i ? 'on' : ''; });
     root.querySelector('.cook-step-no').textContent = `Шаг ${st.i + 1} из ${steps.length}`;
     root.querySelector('.cook-text').textContent = s.t;
-    root.querySelector('.stage-chip').innerHTML = `${icon({ chop: 'utensils', fry: 'flame', boil: 'soup', simmer: 'cooking-pot', bake: 'flame', mix: 'refresh-cw', rest: 'clock', serve: 'sparkles', prep: 'list' }[a] || 'list', 14)}${ACTION_LABEL[a]}`;
+    root.querySelector('.stage-chip').innerHTML = `${icon({ chop: 'utensils', fry: 'flame', boil: 'soup', simmer: 'cooking-pot', bake: 'flame', mix: 'refresh-cw', rest: 'clock', serve: 'sparkles', prep: 'list', pour: 'glass-water', blend: 'blend', grill: 'flame', knead: 'wheat', roll: 'wheat', season: 'sparkles', shake: 'martini', grate: 'utensils' }[a] || 'list', 14)}${ACTION_LABEL[a]}`;
     const ings = stepIngredients(s, v.ingredients);
     root.querySelector('.cook-ings').innerHTML = ings.map((x) => `<span class="ing-pill">${esc(ING[x.k].name)}${x.u !== 'taste' && x.q != null ? ` · ${formatQty(scale(x.q, x.u, factor), x.u)}` : ''}</span>`).join('');
     drawTimer();

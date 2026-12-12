@@ -37,17 +37,20 @@ export function ingImg(key, cls = 'ing-img') {
   const ing = ING[key];
   if (!ing) return '';
   const n = ing.img;
-  const srcs = n ? [
-    ingredientImage(ing, 'small'),
-    `https://www.themealdb.com/images/ingredients/${encodeURIComponent(n.toLowerCase().replace(/\s+/g, '_'))}.png/small`,
-    ingredientImage(ing, 'full'),
-  ] : [];
+  // сначала фото из TheMealDB (если у них есть такой продукт), иначе — наша 3D-модель продукта: картинка есть у каждого
+  const srcs = [
+    n && ingredientImage(ing, 'small'),
+    n && ingredientImage(ing, 'full'),
+    `img/ing/${key}.webp`,
+  ];
   return imgFallbacks(srcs, ing.name, cls);
 }
 
 export function mealImg(recipe, cls = '', size = 'medium', eager = false) {
   // нет фото — показываем отрендеренную 3D-модель блюда (это модель по составу, а не фотография)
-  if (!recipe.img) return `<img class="${cls} dish-render" src="img/dish/${esc(recipe.id)}.webp" data-letter="${esc(recipe.title.slice(0, 1))}" alt="${esc(recipe.title)} — 3D-модель" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  // data-wiki: когда карточка появится на экране, 3D-превью заменится фото из Википедии (если оно есть)
+  const w = { large: 960, medium: 480, small: 320 }[size] || 480;
+  if (!recipe.img) return `<img class="${cls} dish-render" src="img/dish/${esc(recipe.id)}.webp" data-wiki="${esc(recipe.id)}" data-wiki-w="${w}" data-letter="${esc(recipe.title.slice(0, 1))}" alt="${esc(recipe.title)} — 3D-модель" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
   return imgFallbacks([`${recipe.img}/${size}`, recipe.img, `img/dish/${recipe.id}.webp`], recipe.title, cls, { eager });
 }
 

@@ -24,6 +24,12 @@ export function render(el) {
         </div>
       </section>
       <section class="section">
+        <div class="section-head"><h2 class="h2">Картинки</h2></div>
+        <div class="card">
+          ${switchRow('wikiPhotos', 'Фото блюд из Википедии', 'Настоящие фото со свободной лицензией, если статья о блюде есть. Иначе — 3D-модель', s.wikiPhotos !== false)}
+        </div>
+      </section>
+      <section class="section">
         <div class="section-head"><h2 class="h2">Не ем / аллергия</h2></div>
         <p class="small muted pad" style="margin:-4px 0 10px">Рецепты, где этот продукт обязателен, будут скрыты.</p>
         <div class="chips wrap">${s.exclude.map((k) => `<button type="button" class="chip sm active" data-unexclude="${k}" aria-label="Убрать ${esc(ING[k]?.name)}">${esc(ING[k]?.name)}${icon('x', 14, 'x')}</button>`).join('')}</div>
