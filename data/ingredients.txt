@@ -1,0 +1,312 @@
+# key|Название|cat|TheMealDB img|base|опции|ккал белки жиры углеводы клетчатка сахар натрий_мг (на 100 г)|синонимы
+# Значения — справочные средние (USDA/таблицы химсостава), для сырого продукта. Это оценка, не лабораторные данные.
+# ---------- Овощи
+potato|Картофель|veg|Potatoes|g|gpp=150|77 2 0.1 17 2.2 0.8 6|картошка,картофель,kartoshka
+sweet_potato|Батат|veg|Sweet Potatoes|g|gpp=200|86 1.6 0.1 20 3 4.2 55|сладкий картофель
+onion|Лук репчатый|veg|Onion|g|gpp=110|40 1.1 0.1 9.3 1.7 4.2 4|лук,луковица,piyoz
+red_onion|Красный лук|veg|Red Onions|g|gpp=110|40 1.1 0.1 9.3 1.7 4.2 4|лук красный,ялтинский лук
+spring_onion|Зелёный лук|greens|Spring Onions|g|bunch=50|32 1.8 0.2 7.3 2.6 2.3 16|лук зелёный,перо лука
+leek|Лук-порей|veg|Leek|g|gpp=150|61 1.5 0.3 14 1.8 3.9 20|порей
+shallot|Лук-шалот|veg|Shallots|g|gpp=30|72 2.5 0.1 17 3.2 7.9 12|шалот
+carrot|Морковь|veg|Carrots|g|gpp=100|41 0.9 0.2 9.6 2.8 4.7 69|морковка,sabzi
+yellow_carrot|Жёлтая морковь|veg|Carrots|g|gpp=100|41 0.9 0.2 9.6 2.8 4.7 69|морковь жёлтая,сабзи для плова
+garlic|Чеснок|veg|Garlic|g|gpp=50;clove=5|149 6.4 0.5 33 2.1 1 17|чеснок,sarimsoq
+tomato|Помидоры|veg|Tomatoes|g|gpp=120|18 0.9 0.2 3.9 1.2 2.6 5|томаты,помидор,томат,pomidor
+cherry_tomato|Помидоры черри|veg|Cherry Tomatoes|g|gpp=15|18 0.9 0.2 3.9 1.2 2.6 5|черри
+cucumber|Огурцы|veg|Cucumber|g|gpp=120|15 0.7 0.1 3.6 0.5 1.7 2|огурец,bodring
+bell_pepper|Болгарский перец|veg|Red Pepper|g|gpp=150|31 1 0.3 6 2.1 4.2 4|перец сладкий,паприка свежая
+cabbage|Капуста|veg|Cabbage|g|gpp=1500|25 1.3 0.1 5.8 2.5 3.2 18|капуста белокочанная,karam
+red_cabbage|Краснокочанная капуста|veg|Red Cabbage|g|gpp=1000|31 1.4 0.2 7.4 2.1 3.8 27|капуста красная
+chinese_cabbage|Пекинская капуста|veg|Chinese Cabbage|g|gpp=800|16 1.2 0.2 3.2 1.2 1.4 9|пекинка,бок-чой
+broccoli|Брокколи|veg|Broccoli|g|gpp=400|34 2.8 0.4 6.6 2.6 1.7 33|
+cauliflower|Цветная капуста|veg|Cauliflower|g|gpp=600|25 1.9 0.3 5 2 1.9 30|цветная капуста
+beet|Свёкла|veg|Beetroot|g|gpp=200|43 1.6 0.2 9.6 2.8 6.8 78|свекла,буряк,lavlagi
+radish|Редис|veg|Radish|g|gpp=20|16 0.7 0.1 3.4 1.6 1.9 39|редиска
+daikon|Редька / дайкон|veg|-|g|gpp=400|18 0.6 0.1 4.1 1.6 2.5 21|редька,турп,дайкон
+turnip|Репа|veg|Turnips|g|gpp=150|28 0.9 0.1 6.4 1.8 3.8 67|
+mushrooms|Шампиньоны|veg|Mushrooms|g|gpp=20|22 3.1 0.3 3.3 1 2 5|грибы,qo'ziqorin
+shiitake|Шиитаке|veg|Shiitake Mushrooms|g|gpp=15|34 2.2 0.5 6.8 2.5 2.4 9|грибы шиитаке
+zucchini|Кабачок|veg|Courgettes|g|gpp=250|17 1.2 0.3 3.1 1 2.5 8|цукини,кабачки
+pumpkin|Тыква|veg|Pumpkin|g|gpp=3000|26 1 0.1 6.5 0.5 2.8 1|oshqovoq,ошковок
+eggplant|Баклажан|veg|Aubergine|g|gpp=300|25 1 0.2 5.9 3 3.5 2|баклажаны,синенькие
+asparagus|Спаржа|veg|Asparagus|g||20 2.2 0.1 3.9 2.1 1.9 2|спаржа зелёная
+spinach|Шпинат|veg|Spinach|g||23 2.9 0.4 3.6 2.2 0.4 79|
+lettuce|Салат листовой|greens|Lettuce|g|gpp=300|15 1.4 0.2 2.9 1.3 0.8 28|салат,айсберг,романо
+arugula|Руккола|greens|Rocket|g||25 2.6 0.7 3.7 1.6 2 27|рукола
+peas|Зелёный горошек|veg|Peas|g||81 5.4 0.4 14 5.7 5.7 5|горошек,горох зелёный
+green_beans|Стручковая фасоль|veg|Green Beans|g||31 1.8 0.2 7 2.7 3.3 6|фасоль стручковая
+corn|Кукуруза сладкая|veg|Sweetcorn|g||86 3.3 1.4 19 2 6.3 15|кукуруза консервированная,кукуруза
+celery|Сельдерей|veg|Celery|g|gpp=60|16 0.7 0.2 3 1.6 1.3 80|
+celeriac|Корень сельдерея|veg|Celeriac|g|gpp=500|42 1.5 0.3 9.2 1.8 1.6 100|сельдерей корневой
+chili|Острый перец|veg|Chilli|g|gpp=10|40 1.9 0.4 8.8 1.5 5.3 9|чили,перец чили,qalampir
+jalapeno|Халапеньо|veg|Jalapeno|g|gpp=15|29 0.9 0.4 6.5 2.8 4.1 3|
+avocado|Авокадо|veg|Avocado|pcs|gpp=180|160 2 15 8.5 6.7 0.7 7|
+okra|Бамия|veg|Okra|g||33 1.9 0.2 7 3.2 1.5 7|окра
+artichoke|Артишок|veg|-|g|gpp=120|47 3.3 0.2 11 5.4 1 94|
+olives|Оливки|veg|Black Olives|g||115 0.8 11 6 3.2 0 735|маслины
+capers|Каперсы|spice|Capers|g||23 2.4 0.9 4.9 3.2 0.4 2348|
+bamboo_shoots|Побеги бамбука|veg|-|g||27 2.6 0.3 5.2 2.2 3 4|
+bean_sprouts|Ростки маша|veg|Bean Sprouts|g||30 3 0.2 5.9 1.8 4.1 6|соевые ростки,ростки
+kale|Кале|greens|Kale|g||49 4.3 0.9 8.8 3.6 2.3 38|капуста кале
+# ---------- Зелень
+dill|Укроп|greens|Dill|g|bunch=30|43 3.5 1.1 7 2.1 0 61|укроп,shivit
+parsley|Петрушка|greens|Parsley|g|bunch=30|36 3 0.8 6.3 3.3 0.9 56|petrushka
+basil|Базилик|greens|Basil|g|bunch=20|23 3.2 0.6 2.7 1.6 0.3 4|райхон,rayhon
+coriander|Кинза|greens|Coriander|g|bunch=30|23 2.1 0.5 3.7 2.8 0.9 46|кориандр зелень,кашнич,kashnich
+mint|Мята|greens|Mint|g|bunch=20|70 3.8 0.9 15 8 0 31|мята свежая,yalpiz
+rosemary|Розмарин|greens|Rosemary|g|bunch=10|131 3.3 5.9 21 14 0 26|
+thyme|Тимьян|greens|Thyme|g|bunch=10|101 5.6 1.7 24 14 0 9|чабрец
+sage|Шалфей|greens|Sage|g|bunch=10|315 10.6 12.8 61 40 1.7 11|
+tarragon|Тархун|greens|Tarragon|g|bunch=20|295 23 7.2 50 7.4 0 62|эстрагон
+lemongrass|Лемонграсс|greens|Lemongrass|g|gpp=20|99 1.8 0.5 25 0 0 6|лимонная трава
+ginger|Имбирь|greens|Ginger|g||80 1.8 0.8 18 2 1.7 13|имбирь корень
+# ---------- Фрукты и ягоды
+lemon|Лимон|fruit|Lemon|g|gpp=110|29 1.1 0.3 9.3 2.8 2.5 2|лимоны,limon
+lime|Лайм|fruit|Lime|g|gpp=70|30 0.7 0.2 10.5 2.8 1.7 2|
+orange|Апельсин|fruit|Orange|g|gpp=200|47 0.9 0.1 11.8 2.4 9.4 0|апельсины
+apple|Яблоко|fruit|Apple|g|gpp=180|52 0.3 0.2 13.8 2.4 10.4 1|яблоки,olma
+pear|Груша|fruit|Pear|g|gpp=180|57 0.4 0.1 15 3.1 9.8 1|
+banana|Банан|fruit|Banana|g|gpp=120|89 1.1 0.3 22.8 2.6 12.2 1|бананы
+strawberry|Клубника|fruit|Strawberries|g||32 0.7 0.3 7.7 2 4.9 1|земляника,qulupnay
+raspberry|Малина|fruit|Raspberries|g||52 1.2 0.7 12 6.5 4.4 1|
+blueberry|Черника / голубика|fruit|Blueberries|g||57 0.7 0.3 14.5 2.4 10 1|голубика,черника
+cherry|Вишня|fruit|Cherry|g||50 1 0.3 12.2 1.6 8.5 3|черешня,olcha
+grapes|Виноград|fruit|Grapes|g||69 0.7 0.2 18 0.9 15.5 2|uzum
+pomegranate|Гранат|fruit|Pomegranate|g|gpp=250|83 1.7 1.2 18.7 4 13.7 3|гранат зёрна,anor
+peach|Персик|fruit|Peaches|g|gpp=150|39 0.9 0.3 9.5 1.5 8.4 0|персики,shaftoli
+apricot|Абрикос|fruit|Apricot|g|gpp=40|48 1.4 0.4 11 2 9.2 1|o'rik,урюк свежий
+melon|Дыня|fruit|Melon|g|gpp=2000|36 0.5 0.1 9 0.8 8 18|qovun
+watermelon|Арбуз|fruit|Watermelon|g|gpp=5000|30 0.6 0.2 7.6 0.4 6.2 1|tarvuz
+mango|Манго|fruit|Mango|g|gpp=300|60 0.8 0.4 15 1.6 13.7 1|
+pineapple|Ананас|fruit|Pineapple|g|gpp=1200|50 0.5 0.1 13 1.4 9.9 1|
+kiwi|Киви|fruit|Kiwi|g|gpp=75|61 1.1 0.5 14.7 3 9 3|
+plum|Слива|fruit|Plums|g|gpp=40|46 0.7 0.3 11.4 1.4 9.9 0|сливы,olxo'ri
+quince|Айва|fruit|-|g|gpp=300|57 0.4 0.1 15.3 1.9 12 4|behi
+persimmon|Хурма|fruit|-|g|gpp=200|70 0.6 0.2 18.6 3.6 12.5 1|xurmo
+coconut_milk|Кокосовое молоко|grocery|Coconut Milk|ml|density=1|197 2 21 2.8 0 2 13|кокосовые сливки
+raisins|Изюм|fruit|Raisins|g||299 3.1 0.5 79 3.7 59 11|кишмиш,mayiz
+dried_apricots|Курага|fruit|Dried Apricots|g||241 3.4 0.5 63 7.3 53 10|урюк,курага
+prunes|Чернослив|fruit|Prunes|g||240 2.2 0.4 64 7.1 38 2|
+dates|Финики|fruit|Dates|g||282 2.5 0.4 75 8 63 2|
+cranberry|Клюква|fruit|Cranberries|g||46 0.4 0.1 12 4.6 4 2|брусника
+# ---------- Мясо и птица
+beef|Говядина|meat|Beef|g|meat|187 18.9 12.4 0 0 0 60|мясо,говяжье,mol go'shti
+beef_mince|Фарш говяжий|meat|Minced Beef|g|meat|254 17.2 20 0 0 0 66|фарш,фарш мясной,qiyma
+beef_steak|Говяжий стейк (вырезка)|meat|Beef Fillet|g|meat|158 21 8 0 0 0 54|стейк,вырезка,рибай
+beef_ribs|Говяжьи рёбра|meat|Beef Short Ribs|g|meat|291 16 25 0 0 0 55|рёбра говяжьи
+lamb|Баранина|meat|Lamb|g|meat|282 16.6 23.4 0 0 0 59|барашек,qo'y go'shti
+lamb_mince|Фарш бараний|meat|Lamb Mince|g|meat|282 16.6 23.4 0 0 0 59|фарш баранина
+lamb_ribs|Бараньи рёбрышки|meat|Lamb|g|meat|320 15 29 0 0 0 60|рёбрышки бараньи
+tail_fat|Курдючный жир|meat|-|g|meat|880 0.6 97 0 0 0 5|курдюк,dumba
+chicken|Курица|meat|Chicken|g|meat|215 18.6 15 0 0 0 70|курица целая,суповой набор,птица,tovuq
+chicken_breast|Куриное филе|meat|Chicken Breast|g|meat|120 22.5 2.6 0 0 0 45|курица,грудка,филе куриное
+chicken_thighs|Куриные бёдра|meat|Chicken Thighs|g|meat|177 18 11 0 0 0 85|курица,бедро,окорочка
+chicken_wings|Куриные крылья|meat|Chicken Wings|g|meat|203 17.5 14.6 0 0 0 82|крылышки
+chicken_mince|Фарш куриный|meat|-|g|meat|143 17.4 8.1 0 0 0 60|фарш из курицы
+chicken_liver|Куриная печень|meat|Chicken Livers|g|meat|119 16.9 4.8 0.7 0 0 71|печень
+turkey|Индейка (филе)|meat|Turkey Breast|g|meat|114 23.7 1.5 0 0 0 49|индюшка,kurka
+duck|Утка|meat|Duck|g|meat|337 11.5 28 0 0 0 63|утиные ножки
+pork|Свинина|meat|Pork|g|meat;pork|242 17 21 0 0 0 55|свиная шея,свиная корейка
+pork_mince|Фарш свиной|meat|Pork|g|meat;pork|263 16.9 21.2 0 0 0 56|фарш свиной
+bacon|Бекон|meat|Bacon|g|meat;pork|417 13 40 1.3 0 0 1700|грудинка копчёная
+ham|Ветчина|meat|Ham|g|meat;pork|145 21 6 1.5 0 0 1200|окорок
+sausage|Колбаса варёная|meat|Sausages|g|meat|257 12 22.8 1.5 0 0 1000|колбаса,докторская
+sausages|Сосиски|meat|Sausages|g|meat;gpp=50|266 11 24 1.6 0 0 900|сосиски молочные
+salami|Салями / пепперони|meat|Salami|g|meat|407 22 34 1.6 0 0 1700|пепперони,сервелат
+kazy|Казы|meat|-|g|meat|420 14 40 0 0 0 1100|qazi,конская колбаса
+veal|Телятина|meat|Veal|g|meat|112 20 3 0 0 0 82|телятина
+rabbit|Кролик|meat|-|g|meat|136 20 5.6 0 0 0 41|крольчатина
+# ---------- Рыба и морепродукты
+salmon|Лосось|fish|Salmon|g|fish|208 20 13.4 0 0 0 59|сёмга,семга
+trout|Форель|fish|Trout|g|fish|141 19.9 6.2 0 0 0 52|
+cod|Треска|fish|Cod|g|fish|82 17.8 0.7 0 0 0 54|белая рыба,рыба
+hake|Хек / минтай|fish|Haddock|g|fish|86 16.6 2.2 0 0 0 100|минтай,хек,пикша
+tuna|Тунец|fish|Tuna|g|fish|132 28 1.3 0 0 0 45|тунец свежий
+tuna_can|Тунец консервированный|fish|Tuna|g|fish|116 25.5 0.8 0 0 0 340|тунец в собственном соку
+carp|Карп / сазан|fish|-|g|fish|127 17.8 5.6 0 0 0 49|сазан,карп,лаққа,сом
+mackerel|Скумбрия|fish|Mackerel|g|fish|205 18.6 13.9 0 0 0 90|макрель
+herring|Сельдь солёная|fish|Herring|g|fish|217 17 16 0 0 0 4600|селёдка,сельдь
+shrimp|Креветки|fish|Prawns|g|fish|99 24 0.3 0.2 0 0 111|креветка
+squid|Кальмар|fish|Squid|g|fish|92 15.6 1.4 3.1 0 0 44|кальмары
+mussels|Мидии|fish|Mussels|g|fish|86 11.9 2.2 3.7 0 0 286|
+crab_sticks|Крабовые палочки|fish|-|g|fish|95 7.6 0.4 15 0 5 841|крабовое мясо имитация
+anchovy|Анчоусы|fish|Anchovy Fillet|g|fish|210 29 9.7 0 0 0 3668|
+smoked_salmon|Слабосолёный лосось|fish|Smoked Salmon|g|fish|117 18.3 4.3 0 0 0 1800|красная рыба солёная
+seaweed|Нори (листы)|grocery|Nori|g|gpp=3|35 5.8 0.3 5.1 0.3 0.5 48|нори,морская капуста
+# ---------- Молочное и яйца
+eggs|Яйца|dairy|Eggs|pcs|gpp=55;egg|143 12.6 9.5 0.7 0 0.4 142|яйцо,яиц,яйца куриные,tuxum
+quail_eggs|Перепелиные яйца|dairy|-|pcs|gpp=10;egg|158 13 11 0.4 0 0.4 141|перепелиные
+milk|Молоко|dairy|Milk|ml|density=1.03;lact|60 3.2 3.2 4.8 0 4.8 44|sut
+butter|Сливочное масло|dairy|Butter|g|lact|717 0.9 81 0.1 0 0.1 11|масло сливочное,sariyog'
+ghee|Топлёное масло|dairy|Ghee|g|lact|876 0.3 99.5 0 0 0 2|гхи
+cheese|Сыр твёрдый|dairy|Cheese|g|lact|356 25 28 1.3 0 0.5 620|сыр,голландский,российский,чеддер,pishloq
+mozzarella|Моцарелла|dairy|Mozzarella|g|lact|280 27.5 17 3.1 0 1 627|
+parmesan|Пармезан|dairy|Parmesan|g|lact|392 35.8 25.8 3.2 0 0.8 1376|
+feta|Брынза|dairy|Feta|g|lact|264 14.2 21.3 4.1 0 4.1 1116|фета,сыр рассольный
+cream_cheese|Сливочный сыр|dairy|Cream Cheese|g|lact|342 5.9 34 4.1 0 3.2 321|филадельфия,маскарпоне,творожный сыр
+mascarpone|Маскарпоне|dairy|Mascarpone|g|lact|429 4.6 44 3.6 0 3.6 40|
+ricotta|Рикотта|dairy|Ricotta|g|lact|174 11.3 13 3 0 0.3 84|
+cottage_cheese|Творог|dairy|Cottage Cheese|g|lact|121 17 5 3 0 3 40|творог 5%,сузьма,tvorog
+suzma|Сузьма|dairy|-|g|lact|170 12 10 5 0 4 100|suzma,катык густой
+qurt|Курт|dairy|-|g|lact|330 40 12 8 0 2 2500|qurt
+sour_cream|Сметана|dairy|Sour Cream|g|lact|193 2.4 20 3.4 0 2.9 31|каймак
+cream|Сливки|dairy|Double Cream|ml|density=1;lact|340 2.1 36 2.8 0 2.9 27|сливки 33%
+cream_light|Сливки 10%|dairy|Single Cream|ml|density=1;lact|118 2.8 10 4 0 4 40|сливки для кофе
+yogurt|Йогурт натуральный|dairy|Greek Yogurt|g|lact|97 9 5 3.9 0 3.6 35|йогурт,греческий йогурт
+kefir|Кефир / катык|dairy|-|ml|density=1.03;lact|51 3 2.5 4 0 4 40|катык,qatiq,айран
+condensed_milk|Сгущённое молоко|dairy|Condensed Milk|g|lact|321 7.9 8.7 54 0 54 127|сгущёнка
+# ---------- Бакалея: крупы, мука, макароны
+rice|Рис|grocery|Rice|g||360 6.6 0.6 79 1 0.1 1|девзира,лазер,рис круглый,guruch
+basmati|Рис басмати|grocery|Basmati Rice|g||349 8.1 0.6 77 1.3 0.1 1|басмати,жасмин
+arborio|Рис для ризотто|grocery|Arborio Rice|g||350 6.5 0.6 79 1 0.1 1|арборио
+sushi_rice|Рис для суши|grocery|Sushi Rice|g||358 6.5 0.5 79 1 0.1 1|японский рис
+buckwheat|Гречка|grocery|Buckwheat|g||343 13.3 3.4 71.5 10 0 1|гречневая крупа,grechka
+oats|Овсяные хлопья|grocery|Oats|g|gluten|379 13 6.5 67.7 10 1 6|овсянка,геркулес
+semolina|Манка|grocery|Semolina|g|gluten|360 12.7 1 73 3.9 0 1|манная крупа
+bulgur|Булгур|grocery|Bulgur|g|gluten|342 12.3 1.3 76 18 0.4 17|
+couscous|Кускус|grocery|Couscous|g|gluten|376 12.8 0.6 77 5 0 10|
+quinoa|Киноа|grocery|Quinoa|g||368 14 6 64 7 0 5|
+millet|Пшено|grocery|Millet|g||378 11 4.2 73 8.5 0 5|
+pearl_barley|Перловка|grocery|Pearl Barley|g|gluten|352 9.9 1.2 77.7 15.6 0.8 9|ячневая
+corn_grits|Кукурузная крупа / полента|grocery|Polenta|g||370 8.5 1.5 79 3.9 0.6 1|полента,мамалыга
+flour|Мука пшеничная|grocery|Plain Flour|g|density=0.53;gluten|364 10.3 1 76 2.7 0.3 2|мука,un
+wholewheat_flour|Мука цельнозерновая|grocery|Wholemeal Flour|g|density=0.53;gluten|340 13.2 2.5 72 10.7 0.4 2|
+rice_flour|Рисовая мука|grocery|Rice Flour|g|density=0.6|366 6 1.4 80 2.4 0 0|
+cornstarch|Крахмал|grocery|Cornstarch|g|density=0.6|381 0.3 0.1 91 0.9 0 9|кукурузный крахмал,картофельный крахмал
+breadcrumbs|Панировочные сухари|grocery|Breadcrumbs|g|density=0.45;gluten|395 13 5.3 72 4.5 6 732|сухари,панко
+pasta|Паста (пенне)|grocery|Penne Rigate|g|gluten|371 13 1.5 75 3.2 2.7 6|макароны,пенне,паста,фузилли
+spaghetti|Спагетти|grocery|Spaghetti|g|gluten|371 13 1.5 75 3.2 2.7 6|макароны
+fettuccine|Феттучини / тальятелле|grocery|Fettuccine|g|gluten|371 13 1.5 75 3.2 2.7 6|тальятелле,лапша яичная
+lasagna_sheets|Листы лазаньи|grocery|Lasagne Sheets|g|gluten|371 13 1.5 75 3.2 2.7 6|лазанья листы
+vermicelli|Вермишель|grocery|Vermicelli Pasta|g|gluten|371 13 1.5 75 3.2 2.7 6|лапша
+egg_noodles|Яичная лапша|grocery|Egg Noodles|g|gluten|384 14 4.4 71 3.3 2 21|лапша яичная
+rice_noodles|Рисовая лапша|grocery|Rice Noodles|g||364 6 0.6 80 1.6 0 182|фунчоза,лапша рисовая
+udon|Удон|grocery|Udon Noodles|g|gluten|330 9 1 70 3 1 400|лапша удон
+ramen_noodles|Лапша рамен|grocery|-|g|gluten|380 10 4 73 3 1 600|рамен
+lagman_noodles|Лапша для лагмана|grocery|-|g|gluten|340 11 1.5 70 2.5 1 200|лагманная лапша,чузма
+bread|Хлеб пшеничный|grocery|Bread|g|gpp=30;gluten|265 9 3.2 49 2.7 5 491|батон,тост,хлеб
+rye_bread|Хлеб ржаной|grocery|-|g|gpp=30;gluten|259 8.5 3.3 48 5.8 3.9 603|бородинский,чёрный хлеб
+lepeshka|Лепёшка (non)|grocery|-|g|gpp=250;gluten|270 8.5 2.5 53 2.5 2 450|non,нон,обинон
+pita|Лаваш / пита|grocery|Pita|g|gpp=60;gluten|275 9.1 1.2 56 2.2 1.3 536|лаваш,тортилья,пита
+tortilla|Тортилья|grocery|Flour Tortilla|g|gpp=45;gluten|310 8 8 51 3.5 2 600|лепёшка тортилья
+puff_pastry|Слоёное тесто|grocery|Puff Pastry|g|gluten|558 7.4 38 46 1.5 1 253|тесто слоёное
+yeast|Сухие дрожжи|grocery|Yeast|g|density=0.6|325 40 7.6 41 27 0 51|дрожжи
+baking_powder|Разрыхлитель|grocery|Baking Powder|g|density=0.9|53 0 0 28 0.2 0 10600|разрыхлитель теста
+baking_soda|Сода|grocery|Bicarbonate Of Soda|g|density=1.1|0 0 0 0 0 0 27360|пищевая сода
+gelatin|Желатин|grocery|Gelatine Leafs|g||335 86 0.1 0 0 0 196|
+cocoa|Какао-порошок|grocery|Cocoa|g|density=0.45|228 19.6 13.7 58 37 1.8 21|какао
+dark_chocolate|Тёмный шоколад|grocery|Dark Chocolate|g||546 4.9 31 61 7 48 24|шоколад горький
+milk_chocolate|Молочный шоколад|grocery|Milk Chocolate|g|lact|535 7.7 30 59 3.4 52 79|шоколад
+vanilla|Ванильный сахар / экстракт|spice|Vanilla Extract|g|density=0.9|288 0.1 0.1 13 0 13 9|ваниль,ванилин
+sugar|Сахар|grocery|Sugar|g|density=0.85|387 0 0 100 0 100 1|shakar
+brown_sugar|Коричневый сахар|grocery|Brown Sugar|g|density=0.85|380 0.1 0 98 0 97 28|тростниковый сахар
+powdered_sugar|Сахарная пудра|grocery|Icing Sugar|g|density=0.56|389 0 0 100 0 98 2|пудра сахарная
+maple_syrup|Кленовый сироп|spice|Maple Syrup|ml|density=1.33|260 0 0.1 67 0 60 12|сироп
+# ---------- Бобовые, орехи, семена
+lentils|Красная чечевица|grocery|Lentils|g||352 24.6 1.1 63 10.7 2 6|чечевица
+green_lentils|Зелёная чечевица|grocery|Green Lentils|g||352 24.6 1.1 63 10.7 2 6|чечевица зелёная
+mung|Маш|grocery|-|g||347 23.9 1.2 62.6 16.3 6.6 15|mosh,маш бобы
+chickpeas|Нут|grocery|Chickpeas|g||378 20.5 6 63 12.2 10.7 24|горох нут,no'xat
+beans|Фасоль красная|grocery|Kidney Beans|g||333 23.6 0.8 60 24.9 2.2 12|фасоль,loviya
+white_beans|Фасоль белая|grocery|Cannellini Beans|g||333 23.4 0.9 60 15.2 2.1 16|
+canned_beans|Фасоль консервированная|grocery|Kidney Beans|g||84 5.2 0.5 15 6.4 0.3 296|фасоль в банке
+split_peas|Горох колотый|grocery|-|g||341 24.6 1.2 60 25.5 8 15|горох
+tofu|Тофу|grocery|Tofu|g||76 8 4.8 1.9 0.3 0.6 7|соевый творог
+walnuts|Грецкие орехи|grocery|Walnuts|g|nuts|654 15 65 13.7 6.7 2.6 2|орехи,yong'oq
+almonds|Миндаль|grocery|Almonds|g|nuts|579 21 50 21.6 12.5 4.4 1|
+hazelnuts|Фундук|grocery|Hazlenuts|g|nuts|628 15 61 16.7 9.7 4.3 0|лесной орех
+peanuts|Арахис|grocery|Peanuts|g|nuts|567 25.8 49 16 8.5 4 18|арахис жареный
+peanut_butter|Арахисовая паста|grocery|Peanut Butter|g|nuts|588 25 50 20 6 9 459|
+pistachios|Фисташки|grocery|Pistachios|g|nuts|560 20 45 27 10.6 7.7 1|
+cashews|Кешью|grocery|Cashew Nuts|g|nuts|553 18 44 30 3.3 5.9 12|
+pine_nuts|Кедровые орехи|grocery|Pine Nuts|g|nuts|673 13.7 68 13 3.7 3.6 2|
+sesame|Кунжут|spice|Sesame Seed|g||573 17.7 49.7 23.4 11.8 0.3 11|кунжут
+sunflower_seeds|Семечки подсолнуха|grocery|Sunflower Seeds|g||584 20.8 51.5 20 8.6 2.6 9|семечки
+chia|Семена чиа|grocery|-|g||486 16.5 30.7 42 34.4 0 16|чиа
+flax|Семена льна|grocery|-|g||534 18.3 42 28.9 27.3 1.6 30|лён
+tahini|Тахини|spice|Tahini|g||595 17 54 21 9.3 0.5 115|кунжутная паста
+coconut_flakes|Кокосовая стружка|grocery|Desiccated Coconut|g||660 6.9 64.5 23.7 16.3 7.4 37|кокос
+# ---------- Консервы и соусы
+chopped_tomatoes|Томаты в собственном соку|grocery|Chopped Tomatoes|g||32 1.6 0.3 7 1.9 4.4 186|консервированные томаты,томаты резаные
+tomato_paste|Томатная паста|grocery|Tomato Puree|g|density=1.1|82 4.3 0.5 18.9 4.1 12.2 59|томат-паста
+passata|Томатное пюре / пассата|grocery|Passata|g|density=1.03|30 1.4 0.2 5.5 1.5 4 200|пассата
+ketchup|Кетчуп|spice|Tomato Ketchup|g|density=1.15|112 1.7 0.1 26 0.3 21 907|
+pickles|Солёные огурцы|grocery|-|g|gpp=70|11 0.3 0.2 2.3 1.2 1.1 1208|маринованные огурцы,корнишоны
+sauerkraut|Квашеная капуста|grocery|-|g||19 0.9 0.1 4.3 2.9 1.8 661|капуста квашеная
+canned_peas|Горошек консервированный|grocery|Peas|g||69 4.5 0.4 12.6 4.1 4.7 260|горошек консервированный
+mayonnaise|Майонез|spice|Mayonnaise|g|density=0.95;egg|680 1 75 0.6 0 0.6 635|
+mustard|Горчица|spice|Mustard|g|density=1.05|66 4.4 4 5.8 3.3 0.9 1135|дижонская горчица
+soy_sauce|Соевый соус|spice|Soy Sauce|ml|density=1.15;gluten|53 8.1 0.6 4.9 0.8 0.4 5493|
+fish_sauce|Рыбный соус|spice|Fish Sauce|ml|density=1.2;fishflag|35 5 0 3.6 0 3.6 7851|
+oyster_sauce|Устричный соус|spice|Oyster Sauce|ml|density=1.2;fishflag|51 1.4 0.3 11 0.3 0 2733|
+hoisin|Соус хойсин|spice|Hoisin Sauce|ml|density=1.2|220 3.3 3.4 44 2.8 27 1615|
+teriyaki|Соус терияки|spice|Teriyaki Sauce|ml|density=1.15|89 5.9 0 15.6 0.1 14 3833|
+worcestershire|Вустерский соус|spice|Worcestershire Sauce|ml|density=1.1;fishflag|78 0 0 19.5 0 10 980|
+sriracha|Шрирача / острый соус|spice|Sriracha|ml|density=1.1|93 1.9 0.9 19 2.2 15 2124|острый соус,табаско
+chili_paste|Паста гочуджан / чили|spice|Gochujang|g|density=1.2|240 6 2 50 3 22 2500|гочуджан
+miso|Паста мисо|spice|Miso|g|density=1.2|199 12.8 6 26.5 5.4 6.2 3728|мисо
+curry_paste|Паста карри|spice|Red Curry Paste|g|density=1.1|125 2.5 7 15 4 4 3500|карри паста,тайская паста
+pesto|Соус песто|spice|Pesto|g|density=1|418 5 42 6 1.5 1 820|песто
+vinegar|Уксус|spice|White Wine Vinegar|ml|density=1|18 0 0 0 0 0 2|уксус 9%,винный уксус
+balsamic|Бальзамический уксус|spice|Balsamic Vinegar|ml|density=1.06|88 0.5 0 17 0 15 23|бальзамик
+rice_vinegar|Рисовый уксус|spice|Rice Vinegar|ml|density=1|18 0 0 0.04 0 0 2|
+mirin|Мирин|spice|Mirin|ml|density=1.1|241 0.3 0 43 0 43 7|
+sake|Сакэ / рисовое вино|spice|Sake|ml|density=1|134 0.5 0 5 0 0 2|рисовое вино,шаосин
+white_wine|Белое вино (для готовки)|spice|White Wine|ml|density=1;alc|82 0.1 0 2.6 0 1 5|вино белое
+red_wine|Красное вино (для готовки)|spice|Red Wine|ml|density=1;alc|85 0.1 0 2.6 0 0.6 4|вино красное
+broth|Бульон|spice|Chicken Stock|ml|density=1|8 1 0.3 0.4 0 0.2 350|бульон куриный,бульон овощной,стоковый кубик
+coconut_cream|Кокосовые сливки|grocery|Coconut Cream|ml|density=1|330 3.6 34.7 6.7 2.2 3.3 4|
+# ---------- Масла, жиры
+veg_oil|Растительное масло|spice|Vegetable Oil|ml|density=0.92|884 0 100 0 0 0 0|подсолнечное масло,хлопковое масло,масло,yog'
+olive_oil|Оливковое масло|spice|Olive Oil|ml|density=0.92|884 0 100 0 0 0 2|масло оливковое
+sesame_oil|Кунжутное масло|spice|Sesame Seed Oil|ml|density=0.92|884 0 100 0 0 0 0|
+lard|Смалец / жир|spice|Lard|g|meat;pork|902 0 100 0 0 0 0|сало
+# ---------- Специи
+salt|Соль|spice|Salt|g|density=1.2|0 0 0 0 0 0 38758|tuz
+black_pepper|Чёрный перец|spice|Black Pepper|g|density=0.5|251 10.4 3.3 64 25 0.6 20|перец молотый,перец,murch
+cumin|Зира|spice|Cumin|g|density=0.4|375 17.8 22 44 10.5 2.3 168|кумин,zira
+coriander_seed|Кориандр молотый|spice|Coriander Seeds|g|density=0.4|298 12.4 17.8 55 41.9 0 35|кориандр семена,кашнич урук
+paprika|Паприка|spice|Paprika|g|density=0.45|282 14 13 54 35 10 68|перец красный сладкий
+chili_flakes|Хлопья чили / кайенский перец|spice|Chilli Powder|g|density=0.45|318 12 17 57 27 10 30|красный перец молотый,кайенский перец
+turmeric|Куркума|spice|Turmeric|g|density=0.5|312 9.7 3.3 67 22.7 3.2 27|
+curry_powder|Карри (порошок)|spice|Curry Powder|g|density=0.45|325 14 14 56 53 2.8 52|карри
+garam_masala|Гарам масала|spice|Garam Masala|g|density=0.45|379 15 15 45 25 2 96|масала
+cinnamon|Корица|spice|Cinnamon|g|density=0.55|247 4 1.2 81 53 2.2 10|dolchin
+nutmeg|Мускатный орех|spice|Nutmeg|g|density=0.5|525 5.8 36 49 21 3 16|мускат
+cardamom|Кардамон|spice|Cardamom|g|density=0.4|311 10.8 6.7 68 28 0 18|
+cloves|Гвоздика|spice|Cloves|g|density=0.4|274 6 13 66 34 2.4 277|гвоздика пряная
+star_anise|Бадьян|spice|Star Anise|g|gpp=1|337 18 16 50 15 0 16|звёздчатый анис
+oregano|Орегано|spice|Oregano|g|density=0.2|265 9 4.3 69 42.5 4 25|душица
+dried_herbs|Сушёные травы (прованские / итальянские)|spice|Mixed Herbs|g|density=0.2|260 9 5 65 40 3 30|прованские травы,итальянские травы
+bay_leaf|Лавровый лист|spice|Bay Leaf|g|gpp=0.2|313 7.6 8.4 75 26 0 23|лаврушка
+barberry|Барбарис сушёный|spice|-|g|density=0.5|300 4 2 70 8 20 10|барбарис,zirk
+sumac|Сумах|spice|Sumac|g|density=0.5|240 4 14 58 30 0 30|
+saffron|Шафран|spice|Saffron|g|density=0.3|310 11.4 5.9 65 3.9 0 148|
+smoked_paprika|Копчёная паприка|spice|Smoked Paprika|g|density=0.45|282 14 13 54 35 10 68|
+five_spice|Смесь «5 специй»|spice|Chinese Five Spice|g|density=0.45|340 10 10 60 30 2 20|5 специй
+khmeli_suneli|Хмели-сунели|spice|-|g|density=0.4|290 11 6 55 30 2 30|утсо-сунели
+adjika|Аджика|spice|-|g|density=1.1|59 1 1 10 2 6 2000|
+horseradish|Хрен|spice|Horseradish|g|density=1.05|48 1.2 0.7 11.3 3.3 8 420|хрен столовый
+wasabi|Васаби|spice|Wasabi|g|density=1.05|292 2.6 10.9 46 6 15 3400|
+honey|Мёд|spice|Honey|g|density=1.4|304 0.3 0 82 0.2 82 4|мед,asal
+jam|Варенье / джем|spice|Jam|g|density=1.3|278 0.4 0.1 69 1.1 49 32|варенье,джем,конфитюр
+water|Вода|spice|Water|ml|never_buy|0 0 0 0 0 0 3|
+ice|Лёд|spice|Ice Cubes|g|never_buy|0 0 0 0 0 0 0|
+coffee|Кофе молотый / эспрессо|grocery|Coffee|g|density=0.4|2 0.1 0 0 0 0 2|эспрессо,кофе
+tea|Чай|grocery|-|g||1 0 0 0.3 0 0 3|чай заварка,choy
+# ---------- Дополнения
+wheat_grain|Пшеница (зерно)|grocery|-|g||339 13.7 2.5 71 10.7 0.4 2|пшеница,bug'doy,зерно пшеницы
+vine_leaves|Виноградные листья|veg|Vine Leaves|g||93 5.6 2.1 17 11 6 9|листья винограда,tok bargi
+matsoni|Мацони|dairy|-|ml|density=1.03;lact|63 2.8 3.2 4.1 0 4 50|мацун
+suluguni|Сулугуни|dairy|-|g|lact|286 20 22 0.4 0 0.4 1300|сыр сулугуни
+adyghe_cheese|Адыгейский сыр / панир|dairy|Paneer|g|lact|264 18.5 20 2 0 2 30|панир,адыгейский
+pomegranate_molasses|Наршараб (гранатовый соус)|spice|-|ml|density=1.3|260 0.5 0 65 0 55 20|наршараб,гранатовый соус
+tkemali|Ткемали|spice|-|ml|density=1.1|50 0.5 0.3 12 1 9 800|соус ткемали
+dried_mint|Мята сушёная|spice|Dried Mint|g|density=0.2|285 20 6 52 30 0 344|
+fenugreek|Уцхо-сунели (пажитник)|spice|Fenugreek|g|density=0.4|323 23 6.4 58 25 0 67|уцхо сунели,шамбала
+savoiardi|Печенье савоярди|grocery|-|g|gluten;egg|390 8 4 80 1 40 200|савоярди,печенье дамские пальчики
+biscuits|Печенье сахарное|grocery|-|g|gluten|440 7 14 72 2 25 300|печенье,юбилейное
+ice_cream|Мороженое пломбир|dairy|-|g|lact|227 3.2 15 20 0 20 50|пломбир,мороженое
+rye_flour|Мука ржаная|grocery|Rye Flour|g|density=0.5;gluten|325 9 1.7 69 22 1 2|ржаная мука
+chicken_gizzards|Куриные желудки|meat|-|g|meat|94 17.7 2.1 0 0 0 69|пупки,желудочки
+beef_liver|Говяжья печень|meat|-|g|meat|135 20.4 3.6 3.9 0 0 69|печень говяжья

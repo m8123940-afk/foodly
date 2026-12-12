@@ -1,0 +1,3 @@
+osm_ref,ingredient_key,product_name,price_uzs,pack_qty,pack_unit,in_stock,expiry_date,source
+node/1234567890,milk,Молоко 3.2% 1 л,12900,1000,ml,1,2026-12-25,store
+node/1234567890,eggs,Яйца С1 10 шт,16500,10,pcs,1,,store

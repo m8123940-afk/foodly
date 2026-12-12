@@ -1,0 +1,300 @@
+# Салаты со всего мира
+
+=== salad-tomato-cucumber | Салат из помидоров и огурцов | salad | Русская | 10 | 1 | 2 | 1 | fast healthy
+d: Летний салат: сметана или масло — на выбор.
+opt dress Заправка: oil Растительное масло* / sour Сметана
+i: tomato 300g, cucumber 250g, red_onion 40g, dill 10g, veg_oil 2tbsp@dress=oil, sour_cream 60g@dress=sour, salt
+- Нарежьте помидоры и огурцы дольками, лук — тонко.
+- Посолите, добавьте укроп и заправьте {dress|маслом|сметаной} прямо перед подачей.
+
+=== cabbage-salad | Салат из свежей капусты с морковью | salad | Русская | 15 | 1 | 4 | 1 | healthy fast
+d: Хрустящий витаминный салат «как в столовой».
+i: cabbage 400g, carrot 120g, vinegar 1tbsp, sugar 1tsp, veg_oil 2tbsp, salt, dill 5g
+- Тонко нашинкуйте капусту, посолите и помните до сока.
+- Добавьте тёртую морковь, уксус, сахар и масло.
+- Дайте постоять 10 минут. ~10
+
+=== beet-garlic-salad | Свёкла с чесноком и орехами | salad | Русская | 50 | 1 | 4 | 1
+d: Варёная свёкла с чесноком, черносливом и грецкими орехами.
+i: beet 400g, garlic 2clove, walnuts 50g, prunes 50g, mayonnaise 60g, salt
+- Отварите или запеките свёклу 40 минут, остудите. ~40
+- Натрите, добавьте чеснок, рубленые орехи и чернослив, заправьте и посолите.
+
+=== carrot-garlic-salad | Морковь с чесноком и сыром | salad | Русская | 10 | 1 | 2 | 1 | fast
+d: Простой салат «еврейский» с морковью.
+i: carrot 250g, cheese 80g, garlic 1clove, mayonnaise 40g, salt
+- Натрите морковь и сыр на мелкой тёрке.
+- Смешайте с чесноком и майонезом.
+
+=== radish-egg-salad | Салат с редиской и яйцом | salad | Русская | 15 | 1 | 2 | 1 | fast
+d: Весенний салат с огурцом, редисом и яйцом.
+i: radish 200g, cucumber 150g, eggs 2pcs, spring_onion 20g, dill 10g, sour_cream 60g, salt
+- Отварите яйца вкрутую. ~10
+- Нарежьте редис, огурец и яйца, добавьте лук и укроп.
+- Заправьте сметаной и посолите.
+
+=== chicken-pineapple-salad | Салат с курицей и ананасом | salad | Русская | 30 | 1 | 4 | 2
+d: Праздничный салат с курицей, ананасом, сыром и орехами.
+i: chicken_breast 300g, pineapple 200g, cheese 100g, walnuts 40g, garlic 1clove, mayonnaise 80g, salt
+- Отварите курицу 20 минут и нарежьте кубиком. ~20
+- Нарежьте ананас, натрите сыр.
+- Смешайте с чесноком и майонезом, посыпьте орехами.
+
+=== chicken-mushroom-salad | Салат с курицей и грибами | salad | Русская | 40 | 1 | 4 | 2
+d: Курица, жареные шампиньоны, яйца и сыр.
+i: chicken_breast 300g, mushrooms 250g, onion 80g, eggs 3pcs, cheese 80g, mayonnaise 100g, veg_oil 2tbsp, salt
+- Отварите курицу и яйца. ~20
+- Обжарьте грибы с луком 10 минут. ~10
+- Нарежьте и смешайте с майонезом, посыпьте сыром.
+
+=== bean-salad | Салат с фасолью и сухариками | salad | Русская | 15 | 1 | 4 | 1 | fast
+d: Красная фасоль, кукуруза, сыр и хрустящие сухарики.
+i: canned_beans 400g, corn 200g, cheese 80g, garlic 1clove, bread 80g, mayonnaise 70g, salt
+- Подсушите хлеб кубиками 6 минут. ~6
+- Смешайте фасоль, кукурузу, тёртый сыр, чеснок и майонез.
+- Добавьте сухарики перед подачей.
+
+=== waldorf | Салат «Уолдорф» | salad | Американская | 15 | 1 | 4 | 2
+d: Яблоки, сельдерей, виноград и грецкие орехи.
+i: apple 300g, celery 150g, grapes 150g, walnuts 60g, mayonnaise 50g, yogurt 50g, lemon 0.5pcs, lettuce 80g
+- Нарежьте яблоки и сельдерей, сбрызните лимоном.
+- Добавьте виноград и орехи, заправьте майонезом с йогуртом.
+
+=== quinoa-salad | Салат с киноа и овощами | salad | Средиземноморская | 25 | 1 | 4 | 2 | healthy
+d: Киноа, огурцы, томаты, нут, зелень и лимон.
+i: quinoa 150g, cucumber 150g, cherry_tomato 150g, chickpeas 150g, red_onion 40g, parsley 20g, feta 80g, lemon 1pcs, olive_oil 3tbsp, salt
+- Отварите киноа 15 минут, остудите. ~15
+- Смешайте с овощами, нутом, зеленью и фетой.
+- Заправьте маслом с лимоном.
+
+=== tuna-salad | Салат с тунцом и яйцом | salad | Европейская | 15 | 1 | 2 | 2 | healthy
+d: Тунец, листья салата, яйцо, огурец и оливки.
+i: tuna_can 160g, eggs 2pcs, lettuce 100g, cucumber 150g, cherry_tomato 120g, olives 40g, olive_oil 2tbsp, lemon 0.5pcs, salt
+- Отварите яйца. ~10
+- Выложите листья, овощи, тунец и яйца.
+- Полейте маслом с лимоном.
+
+=== warm-beef-salad | Тёплый салат с говядиной | salad | Европейская | 25 | 2 | 2 | 3
+d: Ломтики говядины, руккола, черри и пармезан с бальзамиком.
+i: beef_steak 300g, arugula 80g, cherry_tomato 150g, parmesan 30g, balsamic 2tbsp, olive_oil 2tbsp, salt, black_pepper
+- Обжарьте стейк по 3 минуты с каждой стороны и дайте отдохнуть 5 минут. ~11
+- Нарежьте тонко, выложите на рукколу с черри.
+- Полейте бальзамиком и маслом, посыпьте пармезаном.
+
+=== shrimp-avocado-salad | Салат с креветками и авокадо | salad | Европейская | 15 | 1 | 2 | 3 | healthy
+d: Креветки, авокадо, руккола и лаймовая заправка.
+i: shrimp 250g, avocado 1pcs, arugula 60g, cherry_tomato 120g, lime 1pcs, olive_oil 2tbsp, garlic 1clove, salt
+- Обжарьте креветки с чесноком 3 минуты. ~3
+- Нарежьте авокадо и черри.
+- Смешайте с рукколой и полейте заправкой из лайма и масла.
+
+=== beet-feta-salad | Салат со свёклой и фетой | salad | Европейская | 50 | 1 | 2 | 2 | healthy
+d: Печёная свёкла, сыр, руккола и орехи.
+i: beet 300g, feta 100g, arugula 60g, walnuts 30g, balsamic 1tbsp, olive_oil 2tbsp, honey 1tsp, salt
+- Запеките свёклу в фольге 45 минут, остудите. ~45
+- Нарежьте дольками, выложите на рукколу с фетой и орехами.
+- Полейте маслом с бальзамиком и мёдом.
+
+=== orzo-salad | Салат с пастой и овощами | salad | Итальянская | 20 | 1 | 4 | 1
+d: Холодная паста с черри, огурцами, оливками и сыром.
+i: pasta 200g, cherry_tomato 200g, cucumber 150g, olives 50g, mozzarella 100g, basil 10g, olive_oil 3tbsp, balsamic 1tbsp, salt
+- Отварите пасту и остудите. ~10
+- Смешайте с овощами, сыром и базиликом, заправьте.
+
+=== asian-chicken-salad | Азиатский салат с курицей | salad | Азиатская | 20 | 1 | 2 | 2 | healthy
+d: Капуста, морковь, курица и кунжутно-имбирная заправка.
+i: chicken_breast 250g, chinese_cabbage 200g, carrot 80g, cucumber 100g, spring_onion 15g, soy_sauce 2tbsp, rice_vinegar 1tbsp, sesame_oil 1tbsp, honey 1tsp, ginger 5g, sesame 1tsp, peanuts 20g
+- Обжарьте или отварите курицу, нарежьте. ~12
+- Нашинкуйте капусту, морковь и огурец.
+- Заправьте соусом из соевого, уксуса, масла, мёда и имбиря, посыпьте кунжутом и арахисом.
+
+=== mexican-corn-salad | Салат с кукурузой и фасолью | salad | Мексиканская | 15 | 1 | 4 | 1 | healthy fast
+d: Кукуруза, фасоль, перец, авокадо, лайм и кинза.
+i: corn 300g, canned_beans 250g, bell_pepper 150g, red_onion 50g, avocado 1pcs, coriander 15g, lime 1pcs, olive_oil 2tbsp, cumin 0.5tsp, salt
+- Нарежьте перец, лук и авокадо.
+- Смешайте с кукурузой, фасолью и кинзой.
+- Заправьте лаймом, маслом и зирой.
+
+=== egg-potato-salad | Картофельный салат с яйцом | salad | Американская | 30 | 1 | 4 | 1
+d: Американский салат с картофелем, яйцами и горчицей.
+i: potato 600g, eggs 3pcs, celery 60g, red_onion 40g, mayonnaise 100g, mustard 1tbsp, pickles 60g, dill 5g, salt
+- Отварите картофель кубиками 10 минут и яйца. ~12
+- Остудите, смешайте с сельдереем, луком и огурцами.
+- Заправьте майонезом с горчицей.
+
+=== seaweed-salad | Салат из морской капусты | salad | Корейская | 10 | 1 | 2 | 1 | healthy fast
+d: Морская капуста с морковью и кунжутной заправкой.
+i: seaweed 30g, carrot 80g, cucumber 100g, rice_vinegar 1tbsp, soy_sauce 1tbsp, sesame_oil 1tsp, sugar 1tsp, sesame 1tsp, garlic 1clove
+- Замочите сушёные водоросли на 10 минут (или используйте готовую капусту). ~10
+- Смешайте с морковью и огурцом соломкой.
+- Заправьте соусом, посыпьте кунжутом.
+
+=== spinach-strawberry-salad | Салат со шпинатом и клубникой | salad | Американская | 10 | 1 | 2 | 2 | healthy fast
+d: Шпинат, клубника, сыр и орехи с бальзамиком.
+i: spinach 100g, strawberry 150g, feta 60g, almonds 30g, balsamic 1tbsp, olive_oil 2tbsp, honey 1tsp
+- Выложите шпинат, клубнику дольками, сыр и миндаль.
+- Полейте маслом с бальзамиком и мёдом.
+
+=== caprese-avocado | Салат с моцареллой и авокадо | salad | Итальянская | 10 | 1 | 2 | 2 | fast
+d: Капрезе с авокадо и песто.
+i: mozzarella 125g, avocado 1pcs, cherry_tomato 150g, pesto 2tbsp, olive_oil 1tbsp, salt
+- Нарежьте моцареллу, авокадо и черри.
+- Полейте песто с маслом, посолите.
+
+=== cucumber-yogurt-salad | Огурцы в йогурте с мятой | salad | Ближневосточная | 10 | 1 | 2 | 1 | healthy fast
+d: Освежающий салат к мясу.
+i: cucumber 300g, yogurt 150g, garlic 1clove, mint 5g, dill 5g, salt
+- Нарежьте огурцы.
+- Смешайте с йогуртом, чесноком и зеленью, посолите.
+
+=== eggplant-salad | Салат из печёных баклажанов | salad | Узбекская | 45 | 1 | 4 | 1 | healthy
+d: Печёные баклажаны с помидорами, луком и зеленью.
+i: eggplant 600g, tomato 200g, red_onion 50g, garlic 1clove, coriander 15g, veg_oil 2tbsp, vinegar 1tsp, salt
+- Запеките баклажаны до мягкости 35 минут, очистите. ~35
+- Нарежьте мякоть, смешайте с помидорами, луком, чесноком и зеленью.
+- Заправьте маслом и уксусом.
+
+=== vitamin-salad | Салат «Щётка» | salad | Русская | 10 | 1 | 2 | 1 | healthy fast
+d: Сырая свёкла, морковь, капуста и яблоко — без майонеза.
+i: beet 100g, carrot 100g, cabbage 150g, apple 100g, lemon 0.5pcs, olive_oil 1tbsp, salt
+- Натрите свёклу, морковь и яблоко, капусту нашинкуйте.
+- Заправьте лимоном и маслом, слегка посолите.
+
+=== lentil-beet-salad | Салат из чечевицы со свёклой | salad | Европейская | 40 | 1 | 4 | 1 | healthy
+d: Чечевица, свёкла, лук и горчичная заправка.
+i: green_lentils 150g, beet 250g, red_onion 50g, parsley 15g, mustard 1tsp, vinegar 1tbsp, olive_oil 3tbsp, salt
+- Отварите чечевицу 20 минут, свёклу — заранее. ~20
+- Нарежьте свёклу, смешайте с чечевицей, луком и зеленью, заправьте.
+
+=== thai-beef-salad | Тайский салат с говядиной | salad | Тайская | 25 | 2 | 2 | 3
+d: Говядина, огурец, томаты, мята и кисло-острая заправка.
+i: beef_steak 300g, cucumber 150g, cherry_tomato 100g, red_onion 40g, mint 10g, coriander 10g, lime 1pcs, fish_sauce 2tbsp, sugar 1tsp, chili 1pcs
+- Обжарьте говядину до средней прожарки 6 минут, нарежьте тонко. ~6
+- Смешайте с овощами и травами.
+- Заправьте лаймом, рыбным соусом, сахаром и перцем.
+
+=== broccoli-salad | Салат с брокколи и беконом | salad | Американская | 15 | 1 | 4 | 2
+d: Хрустящая брокколи, бекон, клюква и семечки.
+i: broccoli 400g, bacon 80g, cranberry 40g, sunflower_seeds 30g, red_onion 30g, mayonnaise 70g, vinegar 1tsp, sugar 1tsp
+- Нарежьте брокколи мелкими соцветиями.
+- Обжарьте бекон и покрошите. ~5
+- Смешайте всё с заправкой.
+
+=== herring-onion-salad | Сельдь с луком и картошкой | salad | Русская | 25 | 1 | 2 | 1
+d: Простая закуска к варёному картофелю.
+i: herring 200g, potato 400g, red_onion 50g, veg_oil 2tbsp, dill 5g
+- Отварите картофель. ~20
+- Выложите кусочки сельди, кольца лука, полейте маслом.
+- Подавайте с картофелем и укропом.
+
+=== olivier-veg | Оливье вегетарианский | salad | Русская | 40 | 1 | 6 | 1
+d: Оливье с яблоком вместо колбасы.
+i: potato 400g, carrot 150g, eggs 4pcs, pickles 150g, apple 150g, canned_peas 200g, mayonnaise 150g, dill 5g, salt
+- Отварите овощи и яйца. ~25
+- Нарежьте кубиком вместе с яблоком и огурцами.
+- Смешайте с горошком и майонезом.
+
+=== avocado-egg-salad | Салат с авокадо и яйцом | salad | Европейская | 15 | 1 | 2 | 2 | healthy
+d: Сытный салат без майонеза.
+i: avocado 1pcs, eggs 3pcs, cherry_tomato 100g, spring_onion 10g, lemon 0.5pcs, olive_oil 1tbsp, salt
+- Отварите яйца в мешочек 8 минут. ~8
+- Нарежьте авокадо и яйца, добавьте черри и лук.
+- Заправьте лимоном и маслом.
+
+=== mens-caprice | Салат «Мужской каприз» | salad | Русская | 30 | 1 | 4 | 2
+d: Говядина, маринованный лук, яйца и сыр слоями.
+i: beef 300g, red_onion 100g, vinegar 2tbsp, sugar 1tsp, eggs 3pcs, cheese 100g, mayonnaise 100g, salt
+- Отварите говядину и нарежьте соломкой. ~60
+- Замаринуйте лук в уксусе с сахаром 15 минут. ~15
+- Слоями: лук, мясо, яйца, сыр — с майонезом.
+
+=== chopped-salad | Рубленый салат | salad | Американская | 15 | 1 | 2 | 1 | healthy
+d: Мелко нарубленные овощи, нут и сыр с лимонной заправкой.
+i: lettuce 150g, cucumber 120g, tomato 120g, bell_pepper 80g, chickpeas 100g, feta 60g, red_onion 30g, olive_oil 2tbsp, lemon 0.5pcs, oregano 1pinch, salt
+- Нарубите всё кубиком 1 см.
+- Заправьте маслом, лимоном и орегано.
+
+=== pear-gorgonzola | Салат с грушей и сыром | salad | Итальянская | 10 | 1 | 2 | 2 | fast
+d: Груша, руккола, сыр и грецкие орехи с мёдом.
+i: pear 200g, arugula 60g, feta 60g, walnuts 30g, honey 1tbsp, olive_oil 1tbsp, balsamic 1tsp
+- Нарежьте грушу тонкими дольками.
+- Выложите с рукколой, сыром и орехами, полейте мёдом, маслом и бальзамиком.
+
+=== cucumber-dill-sourcream | Огурцы со сметаной и укропом | salad | Русская | 5 | 1 | 2 | 1 | fast
+d: Самый быстрый летний салат.
+i: cucumber 300g, sour_cream 80g, dill 10g, salt
+- Нарежьте огурцы кружками.
+- Смешайте со сметаной и укропом, посолите перед подачей.
+
+=== fruit-salad | Фруктовый салат с йогуртом | dessert | Интернациональная | 10 | 1 | 2 | 1 | healthy fast kids
+d: Свежие фрукты с йогуртом и мёдом.
+i: apple 150g, banana 120g, orange 150g, kiwi 75g, grapes 100g, yogurt 150g, honey 1tbsp
+- Нарежьте фрукты кубиками.
+- Заправьте йогуртом с мёдом перед подачей.
+
+=== cabbage-apple-salad | Капустный салат с яблоком | salad | Русская | 10 | 1 | 4 | 1 | healthy fast
+d: Капуста, яблоко и зелень с лимонной заправкой.
+i: cabbage 300g, apple 150g, carrot 80g, lemon 0.5pcs, veg_oil 2tbsp, dill 5g, salt
+- Нашинкуйте капусту, натрите яблоко и морковь.
+- Заправьте лимоном и маслом, посолите.
+
+=== bulgur-chicken-salad | Салат с булгуром и курицей | salad | Средиземноморская | 30 | 1 | 4 | 2 | healthy
+d: Сытный салат-обед с булгуром, курицей и овощами.
+i: bulgur 120g, chicken_breast 300g, cucumber 150g, cherry_tomato 150g, red_onion 40g, parsley 20g, lemon 1pcs, olive_oil 3tbsp, salt
+- Залейте булгур кипятком на 15 минут. ~15
+- Обжарьте курицу и нарежьте. ~12
+- Смешайте всё и заправьте маслом с лимоном.
+
+=== warm-liver-salad | Тёплый салат с куриной печенью | salad | Французская | 20 | 2 | 2 | 1
+d: Печень, листья салата, груша и бальзамик.
+i: chicken_liver 250g, lettuce 100g, pear 150g, butter 15g, balsamic 1tbsp, honey 1tsp, salt, black_pepper
+- Обжарьте печень на масле по 2 минуты с каждой стороны. ~4
+- Карамелизуйте дольки груши в мёде 2 минуты. ~2
+- Выложите на салат и полейте бальзамиком.
+
+=== squid-salad | Салат «Морской» с кальмаром | salad | Русская | 25 | 1 | 4 | 2
+d: Кальмары, яйца, огурец и кукуруза.
+i: squid 400g, eggs 3pcs, cucumber 150g, corn 150g, mayonnaise 100g, dill 5g, salt
+- Отварите кальмары 1 минуту в кипятке, нарежьте кольцами. ~1
+- Отварите яйца. ~10
+- Смешайте с огурцом, кукурузой и майонезом.
+
+=== salmon-rice-bowl | Боул с лососем и рисом | main | Интернациональная | 25 | 1 | 2 | 3 | healthy
+d: Рис, лосось, огурец, авокадо, эдамаме и соевая заправка.
+i: rice 150g, salmon 250g, cucumber 100g, avocado 1pcs, peas 60g, soy_sauce 2tbsp, honey 1tsp, sesame 1tsp, spring_onion 10g
+- Отварите рис. ~15
+- Запеките лосось 12 минут при 200 °C. ~12
+- Соберите миски, полейте соусом из соевого с мёдом.
+
+=== greek-chickpea-salad | Салат с нутом по-гречески | salad | Греческая | 10 | 1 | 2 | 1 | healthy fast
+d: Нут, овощи, оливки и фета.
+i: chickpeas 240g, cucumber 150g, tomato 150g, red_onion 30g, olives 40g, feta 60g, olive_oil 2tbsp, lemon 0.5pcs, oregano 1pinch, salt
+- Смешайте нут с нарезанными овощами, оливками и фетой.
+- Заправьте маслом, лимоном и орегано.
+
+=== sprouts-salad | Салат с ростками маша | salad | Корейская | 15 | 1 | 2 | 1 | healthy fast
+d: Хрустящие ростки с чесноком и кунжутом.
+i: bean_sprouts 300g, garlic 1clove, sesame_oil 1tbsp, soy_sauce 1tsp, spring_onion 10g, sesame 1tsp, salt
+- Бланшируйте ростки 1 минуту, остудите. ~1
+- Смешайте с чесноком, маслом, соусом, луком и кунжутом.
+
+=== pomegranate-salad | Салат «Гранатовый браслет» | salad | Русская | 50 | 2 | 6 | 2
+d: Слои курицы, свёклы, моркови и яиц под гранатовыми зёрнами.
+i: chicken_breast 300g, beet 250g, carrot 150g, eggs 3pcs, potato 200g, walnuts 50g, pomegranate 200g, mayonnaise 150g, salt
+- Отварите курицу, овощи и яйца. ~40
+- Выложите кольцом слоями с майонезом: картофель, курица, морковь, свёкла с орехами, яйца.
+- Покройте зёрнами граната.
+
+=== caesar-shrimp | Цезарь с креветками | salad | Американская | 20 | 2 | 2 | 3
+d: Классический цезарь с обжаренными креветками.
+i: lettuce 200g, shrimp 250g, bread 80g, parmesan 40g, mayonnaise 60g, garlic 1clove, lemon 0.5pcs, mustard 1tsp, olive_oil 2tbsp
+- Обжарьте креветки с чесноком 3 минуты. ~3
+- Подсушите гренки. ~6
+- Соус: майонез, лимон, горчица, чеснок, пармезан.
+- Соберите салат.
+
+=== tomato-mozzarella-pesto | Томаты с песто и сыром | snack | Итальянская | 10 | 1 | 2 | 2 | fast
+d: Кружки помидоров с моцареллой и песто.
+i: tomato 300g, mozzarella 125g, pesto 2tbsp, balsamic 1tsp
+- Нарежьте помидоры и сыр кружками.
+- Полейте песто и бальзамиком.

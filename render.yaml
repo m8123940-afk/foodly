@@ -1,0 +1,87 @@
+# Render Blueprint: Dashboard → New → Blueprint → выберите репозиторий.
+# Два бесплатных сервиса:
+#   foodly-web — статический сайт (интерфейс Mini App). Не засыпает, открывается мгновенно.
+#   foodly-api — API (магазины, цены). На бесплатном плане засыпает через 15 минут без запросов.
+# База данных — бесплатный Postgres на neon.tech (бесплатная база Render удаляется через 30 дней).
+services:
+  - type: web
+    name: foodly-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GITHUB_MODELS_TOKEN
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CEREBRAS_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: AI_ORDER
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SERVE_WEB
+        value: "0"
+      - key: DATABASE_URL        # строка подключения Neon (postgresql://...sslmode=require)
+        sync: false
+      - key: BOT_TOKEN           # токен от @BotFather
+        sync: false
+      - key: WEBAPP_URL          # адрес foodly-web, например https://foodly-web.onrender.com
+        sync: false
+      - key: PUBLIC_API_URL      # адрес этого сервиса, например https://foodly-api.onrender.com
+        sync: false
+      - key: CORS_ORIGINS        # обычно то же, что WEBAPP_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: HASH_SALT
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: DEMO_PRICES         # "1" — показать помеченные демо-цены для проверки. В продакшене "0".
+        value: "0"
+
+  - type: web
+    name: foodly-web
+    runtime: static
+    buildCommand: node scripts/write-config.mjs
+    staticPublishPath: ./web
+    envVars:
+      - key: FOODLY_API_URL      # адрес foodly-api
+        sync: false
+      - key: BOT_LINK            # ссылка на бота, например https://t.me/foodly_uz_bot (для «Поделиться»)
+        sync: false
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.themealdb.com https://tile.openstreetmap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://*.onrender.com https://tiles.openfreemap.org; worker-src 'self' blob:; frame-ancestors https://web.telegram.org https://*.telegram.org 'self'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /vendor/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*.js
+        name: Cache-Control
+        value: no-cache

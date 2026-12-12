@@ -1,0 +1,263 @@
+# Вегетарианские блюда, паста, лапша и крупы
+
+=== veg-lasagna | Овощная лазанья | main | Итальянская | 90 | 2 | 6 | 2 | healthy
+d: Лазанья со шпинатом, кабачками и рикоттой.
+i: lasagna_sheets 250g, zucchini 300g, spinach 300g, ricotta 300g, mozzarella 200g, passata 500g, parmesan 50g, garlic 2clove, olive_oil 2tbsp, salt
+- Обжарьте кабачки с чесноком 6 минут, шпинат — до увядания. ~8
+- Слоями: соус, листы, овощи, рикотта, моцарелла — 4 слоя.
+- Запекайте при 190 °C 40 минут. ~40
+
+=== stuffed-peppers-veg | Перцы, фаршированные рисом и овощами | main | Европейская | 60 | 1 | 4 | 1 | healthy
+d: Постные фаршированные перцы.
+i: bell_pepper 800g, rice 150g, carrot 100g, onion 100g, mushrooms 150g, tomato_paste 2tbsp, dill 10g, veg_oil 3tbsp, salt, water 500ml
+- Отварите рис до полуготовности. ~8
+- Обжарьте лук, морковь и грибы 8 минут, смешайте с рисом. ~8
+- Начините перцы, залейте томатным соусом и тушите 40 минут. ~40
+
+=== chickpea-curry | Карри с нутом и шпинатом | main | Индийская | 30 | 1 | 4 | 1 | healthy fast
+d: Быстрое карри из консервированного нута.
+i: chickpeas 480g, spinach 150g, coconut_milk 400ml, chopped_tomatoes 200g, onion 100g, garlic 2clove, ginger 10g, curry_powder 2tsp, veg_oil 2tbsp, salt, rice 250g
+- Обжарьте лук, чеснок, имбирь и карри 5 минут. ~5
+- Добавьте томаты, нут и кокосовое молоко, тушите 15 минут. ~15
+- Вмешайте шпинат.
+
+=== lentil-bolognese | Болоньезе из чечевицы | main | Итальянская | 45 | 1 | 4 | 1 | healthy
+d: Постный соус к пасте.
+i: lentils 200g, onion 100g, carrot 100g, celery 60g, chopped_tomatoes 400g, tomato_paste 1tbsp, garlic 2clove, oregano 1tsp, olive_oil 3tbsp, spaghetti 300g, salt
+- Обжарьте овощи 8 минут. ~8
+- Добавьте чечевицу, томаты, пасту и 300 мл воды, тушите 25 минут. ~25
+- Подавайте с пастой.
+
+=== mushroom-stroganoff | Грибной строганов | main | Русская | 30 | 1 | 3 | 1
+d: Шампиньоны в сметанно-горчичном соусе.
+i: mushrooms 600g, onion 150g, sour_cream 200g, mustard 1tsp, butter 30g, paprika 0.5tsp, parsley 10g, salt
+- Обжарьте грибы до румяности 10 минут, добавьте лук. ~15
+- Вмешайте сметану, горчицу и паприку, прогрейте 3 минуты. ~3
+
+=== tofu-stir-fry | Тофу с овощами | main | Азиатская | 25 | 1 | 2 | 1 | healthy
+d: Хрустящий тофу с брокколи и перцем.
+i: tofu 300g, cornstarch 2tbsp, broccoli 200g, bell_pepper 150g, garlic 2clove, soy_sauce 3tbsp, honey 1tsp, sesame_oil 1tsp, veg_oil 2tbsp, sesame 1tsp
+- Обсушите тофу, нарежьте, обваляйте в крахмале и обжарьте 8 минут. ~8
+- Обжарьте овощи 4 минуты. ~4
+- Добавьте тофу и соус, посыпьте кунжутом.
+
+=== veggie-burger | Овощной бургер из фасоли | main | Американская | 40 | 2 | 4 | 1 | healthy
+d: Котлеты из фасоли и овсянки.
+i: canned_beans 400g, oats 60g, onion 80g, garlic 1clove, cumin 1tsp, paprika 1tsp, eggs 1pcs, bread 4pcs, lettuce 40g, tomato 120g, veg_oil 2tbsp, salt
+- Разомните фасоль, смешайте с хлопьями, луком, чесноком, специями и яйцом.
+- Сформируйте котлеты и охладите 15 минут. ~15
+- Обжарьте по 4 минуты с каждой стороны. ~8
+- Соберите бургер с овощами.
+
+=== eggplant-rolls-cheese | Рулетики из баклажанов с сыром | snack | Грузинская | 35 | 1 | 4 | 1
+d: Обжаренный баклажан с сыром, чесноком и помидором.
+i: eggplant 500g, cheese 100g, mayonnaise 40g, garlic 2clove, tomato 150g, veg_oil 50ml%50, coriander 10g
+- Нарежьте баклажаны вдоль, обжарьте по 2 минуты с каждой стороны. ~4
+- Смажьте сыром с чесноком и майонезом, положите помидор и сверните.
+
+=== zucchini-pancakes-cheese | Кабачковые оладьи с сыром | breakfast | Европейская | 30 | 1 | 3 | 1 | healthy
+d: Оладьи с фетой и мятой.
+i: zucchini 500g, feta 100g, eggs 2pcs, flour 80g, mint 5g, dill 5g, veg_oil 3tbsp, salt
+- Натрите кабачки, отожмите.
+- Смешайте с фетой, яйцами, мукой и зеленью.
+- Жарьте по 3 минуты с каждой стороны. ~6
+
+=== baked-potato-stuffed | Печёный картофель с начинкой | main | Американская | 70 | 1 | 4 | 1
+d: Картофель в мундире с сыром, сметаной и зелёным луком.
+opt fill Начинка: cheese Сыр и сметана* / bacon Бекон и сыр / beans Фасоль и сальса
+i: potato 1000g, butter 30g, sour_cream 100g, cheese 80g@fill=cheese|bacon, bacon 80g@fill=bacon, canned_beans 150g@fill=beans, tomato 100g@fill=beans, spring_onion 15g, salt
+- Наколите картофель, натрите солью и маслом.
+- Запекайте при 200 °C 60 минут. ~60
+- [fill=bacon] Обжарьте бекон до хруста. ~5
+- Разрежьте крестом, разомните мякоть с маслом, наполните {fill|сыром|беконом и сыром|фасолью с помидором}, сверху сметана и лук.
+
+=== mac-veg | Макароны с овощами и сыром | main | Интернациональная | 25 | 1 | 3 | 1 | kids
+d: Паста с брокколи, горошком и сыром.
+i: pasta 250g, broccoli 150g, peas 80g, cream 100ml, cheese 80g, butter 15g, salt
+- Отварите пасту, за 4 минуты до конца добавьте брокколи и горошек. ~10
+- Смешайте со сливками, маслом и сыром.
+
+=== spaghetti-meatballs | Спагетти с фрикадельками | main | Американская | 45 | 1 | 4 | 2 | kids
+d: Пасту в томатном соусе с мясными шариками.
+i: spaghetti 400g, beef_mince 400g, breadcrumbs 40g, eggs 1pcs, parmesan 40g, passata 600g, garlic 2clove, basil 10g, olive_oil 2tbsp, salt
+- Сформируйте фрикадельки из фарша, сухарей, яйца и сыра.
+- Обжарьте 6 минут, залейте соусом с чесноком и тушите 20 минут. ~26
+- Подавайте со спагетти и базиликом.
+
+=== pasta-chicken-broccoli | Паста с курицей и брокколи | main | Итальянская | 30 | 1 | 3 | 2
+d: Сливочная паста с курицей.
+i: pasta 300g, chicken_breast 300g, broccoli 200g, cream 200ml, garlic 2clove, parmesan 40g, olive_oil 1tbsp, salt
+- Обжарьте курицу 7 минут. ~7
+- Отварите пасту с брокколи. ~10
+- Влейте сливки к курице с чесноком, смешайте с пастой и сыром.
+
+=== pasta-mushroom-cream | Паста с грибами в сливках | main | Итальянская | 25 | 1 | 2 | 2
+d: Шампиньоны, сливки, пармезан.
+i: pasta 250g, mushrooms 300g, cream 200ml, garlic 2clove, butter 20g, parmesan 40g, thyme 1g, salt
+- Обжарьте грибы на масле 8 минут, добавьте чеснок. ~8
+- Влейте сливки, уварите 3 минуты. ~3
+- Смешайте с пастой и пармезаном.
+
+=== pasta-shrimp-tomato | Паста с креветками и томатами | main | Итальянская | 25 | 1 | 2 | 3
+d: Креветки, черри, чеснок и базилик.
+i: spaghetti 200g, shrimp 250g, cherry_tomato 200g, garlic 3clove, olive_oil 3tbsp, chili_flakes 1pinch, basil 10g, salt
+- Обжарьте чеснок, черри и перец 4 минуты. ~4
+- Добавьте креветки на 3 минуты. ~3
+- Смешайте с пастой и базиликом.
+
+=== pasta-zucchini-lemon | Паста с кабачком и лимоном | main | Итальянская | 20 | 1 | 2 | 1 | healthy fast
+d: Лёгкая летняя паста.
+i: pasta 250g, zucchini 300g, lemon 1pcs, garlic 2clove, olive_oil 3tbsp, parmesan 30g, mint 5g, salt
+- Обжарьте кабачок соломкой с чесноком 5 минут. ~5
+- Смешайте с пастой, цедрой и соком лимона, сыром и мятой.
+
+=== noodles-veg-stir | Лапша с овощами в воке | main | Азиатская | 20 | 1 | 2 | 1 | fast
+d: Яичная лапша с овощами и соусом.
+i: egg_noodles 200g, cabbage 150g, carrot 80g, bell_pepper 100g, spring_onion 20g, garlic 2clove, soy_sauce 3tbsp, oyster_sauce 1tbsp, sesame_oil 1tsp, veg_oil 2tbsp
+- Отварите лапшу. ~4
+- Обжарьте овощи на сильном огне 4 минуты. ~4
+- Добавьте лапшу и соусы, жарьте 2 минуты. ~2
+
+=== udon-beef | Удон с говядиной | main | Японская | 25 | 1 | 2 | 2
+d: Толстая лапша с говядиной и овощами.
+i: udon 300g, beef_steak 200g, onion 80g, bell_pepper 100g, soy_sauce 3tbsp, mirin 1tbsp, sugar 1tsp, garlic 1clove, veg_oil 2tbsp, spring_onion 10g
+- Обжарьте говядину 2 минуты, добавьте овощи на 3 минуты. ~5
+- Добавьте удон и соус, жарьте 2 минуты. ~2
+
+=== rice-noodles-shrimp | Рисовая лапша с креветками | main | Азиатская | 25 | 1 | 2 | 2
+d: Лапша с креветками, яйцом и ростками.
+i: rice_noodles 200g, shrimp 200g, eggs 2pcs, bean_sprouts 100g, spring_onion 20g, soy_sauce 2tbsp, fish_sauce 1tbsp, lime 0.5pcs, veg_oil 2tbsp
+- Замочите лапшу. ~15
+- Обжарьте креветки и яйца, добавьте лапшу и соусы.
+- Добавьте ростки и лук, сбрызните лаймом.
+
+=== risotto-pumpkin | Ризотто с тыквой | main | Итальянская | 40 | 2 | 3 | 2
+d: Сливочное ризотто со сладкой тыквой.
+i: arborio 250g, pumpkin 300g, onion 80g, broth 1000ml, butter 40g, parmesan 50g, sage 3g, salt
+- Обжарьте лук и тыкву кубиками 5 минут. ~5
+- Добавьте рис, затем по половнику бульон, помешивая, 18 минут. ~18
+- Вмешайте масло, сыр и шалфей.
+
+=== risotto-chicken | Ризотто с курицей | main | Итальянская | 40 | 2 | 3 | 2
+d: Ризотто с курицей и горошком.
+i: arborio 250g, chicken_breast 250g, peas 100g, onion 80g, broth 1000ml, butter 30g, parmesan 50g, salt
+- Обжарьте курицу кусочками, отложите. ~6
+- Приготовьте ризотто 18 минут, за 3 минуты до конца — горошек. ~18
+- Вмешайте курицу, масло и сыр.
+
+=== rice-veg-egg | Рис с овощами и яйцом | main | Интернациональная | 25 | 1 | 2 | 1 | fast
+d: Остатки риса превращаются в ужин.
+i: rice 200g, eggs 2pcs, bell_pepper 100g, onion 60g, peas 60g, soy_sauce 1tbsp, veg_oil 2tbsp, spring_onion 10g
+- Обжарьте лук, перец и горошек 4 минуты. ~4
+- Добавьте холодный рис, соус, жарьте 4 минуты. ~4
+- Подавайте с глазуньей.
+
+=== buckwheat-veg-pan | Гречка с овощами на сковороде | main | Русская | 30 | 1 | 3 | 1 | healthy
+d: Гречка с кабачком, перцем и морковью.
+i: buckwheat 200g, zucchini 200g, bell_pepper 150g, carrot 100g, onion 80g, soy_sauce 1tbsp, veg_oil 2tbsp, salt, water 400ml
+- Отварите гречку. ~15
+- Обжарьте овощи 8 минут. ~8
+- Смешайте с гречкой и соевым соусом.
+
+=== quinoa-bowl-veg | Боул с киноа, нутом и авокадо | main | Интернациональная | 25 | 1 | 2 | 2 | healthy
+d: Полноценный вегетарианский обед.
+i: quinoa 120g, chickpeas 200g, avocado 1pcs, cucumber 100g, cherry_tomato 100g, spinach 40g, tahini 2tbsp, lemon 0.5pcs, paprika 0.5tsp, salt
+- Отварите киноа. ~15
+- Запеките нут с паприкой 15 минут при 210 °C. ~15
+- Соберите миски, полейте тахини с лимоном.
+
+=== falafel-bowl | Боул с фалафелем | main | Ближневосточная | 20 | 1 | 2 | 1 | healthy
+d: Фалафель, хумус, овощи и булгур.
+i: bulgur 100g, chickpeas 200g, cucumber 120g, tomato 120g, red_onion 30g, tahini 2tbsp, lemon 0.5pcs, parsley 10g, cumin 1tsp, flour 1tbsp, veg_oil 3tbsp, salt
+- Залейте булгур кипятком. ~15
+- Измельчите нут с зирой, петрушкой и мукой, сформируйте котлетки и обжарьте 6 минут. ~6
+- Соберите миску с овощами и тахини.
+
+=== cabbage-rolls-veg | Голубцы с грибами и рисом | main | Русская | 70 | 2 | 4 | 1 | healthy
+d: Постные голубцы.
+i: cabbage 1200g, rice 150g, mushrooms 300g, onion 150g, carrot 100g, tomato_paste 2tbsp, veg_oil 3tbsp, salt, water 400ml
+- Отварите рис, обжарьте грибы с луком. ~15
+- Заверните начинку в листья.
+- Залейте томатным соусом и тушите 40 минут. ~40
+
+=== potato-pancakes-cheese | Картофельные лепёшки с сыром | snack | Европейская | 35 | 1 | 4 | 1 | kids
+d: Из вчерашнего пюре.
+i: potato 600g, cheese 80g, eggs 1pcs, flour 60g, dill 5g, butter 20g, salt
+- Отварите и разомните картофель (или используйте пюре). ~20
+- Смешайте с сыром, яйцом, мукой и укропом.
+- Обжарьте лепёшки по 3 минуты с каждой стороны. ~6
+
+=== eggplant-caviar | Икра из баклажанов | snack | Русская | 60 | 1 | 6 | 1 | healthy
+d: Овощная икра из печёных баклажанов и перцев.
+i: eggplant 800g, bell_pepper 300g, tomato 400g, onion 150g, carrot 150g, garlic 3clove, veg_oil 80ml, sugar 1tsp, vinegar 1tsp, salt
+- Запеките баклажаны и перцы 30 минут, очистите. ~30
+- Обжарьте лук и морковь, добавьте томаты, тушите 10 минут. ~10
+- Добавьте мякоть, чеснок, сахар, уксус и соль, тушите 15 минут. ~15
+
+=== zucchini-caviar | Кабачковая икра | snack | Русская | 70 | 1 | 6 | 1 | healthy
+d: Икра «как из магазина», только вкуснее.
+i: zucchini 1000g, carrot 200g, onion 150g, tomato_paste 3tbsp, garlic 2clove, veg_oil 80ml, sugar 1tsp, vinegar 1tsp, salt
+- Обжарьте кабачки, лук и морковь 15 минут. ~15
+- Тушите до мягкости 30 минут. ~30
+- Пробейте, добавьте пасту, чеснок, сахар и уксус, уварите 15 минут. ~15
+
+=== tofu-scramble | Скрэмбл из тофу | breakfast | Интернациональная | 15 | 1 | 2 | 1 | healthy fast
+d: Веганская «болтунья».
+i: tofu 300g, turmeric 0.5tsp, onion 50g, spinach 50g, cherry_tomato 80g, veg_oil 1tbsp, salt, black_pepper
+- Обжарьте лук 3 минуты. ~3
+- Раскрошите тофу, добавьте куркуму и жарьте 4 минуты. ~4
+- Добавьте шпинат и черри.
+
+=== stuffed-eggplant-veg | Баклажаны, запечённые с сыром и томатами | main | Итальянская | 45 | 1 | 4 | 1 | healthy
+d: Половинки баклажана с томатами и моцареллой.
+i: eggplant 800g, tomato 300g, mozzarella 150g, garlic 2clove, basil 10g, olive_oil 3tbsp, salt
+- Разрежьте баклажаны пополам, надрежьте мякоть сеткой, смажьте маслом.
+- Запекайте 20 минут при 200 °C. ~20
+- Выложите томаты с чесноком и моцареллу, запекайте ещё 15 минут. ~15
+
+=== cauliflower-steaks | Стейки из цветной капусты | main | Интернациональная | 35 | 1 | 2 | 1 | healthy
+d: Толстые срезы капусты с паприкой и тахини.
+i: cauliflower 800g, olive_oil 3tbsp, smoked_paprika 1tsp, garlic 1clove, tahini 2tbsp, lemon 0.5pcs, parsley 5g, salt
+- Нарежьте кочан пластами 2 см, смажьте маслом с паприкой и чесноком.
+- Запекайте при 220 °C 25 минут, перевернув. ~25
+- Полейте тахини с лимоном.
+
+=== mushroom-pasta-bake | Запеканка с макаронами и грибами | main | Европейская | 45 | 1 | 4 | 1
+d: Паста, грибы и сыр в духовке.
+i: pasta 300g, mushrooms 300g, onion 80g, cream 200ml, eggs 2pcs, cheese 120g, butter 20g, salt
+- Отварите пасту, обжарьте грибы с луком. ~12
+- Смешайте со сливками и яйцами, посыпьте сыром.
+- Запекайте при 190 °C 25 минут. ~25
+
+=== polenta-cheese-bake | Каша из кукурузной крупы с сыром | breakfast | Итальянская | 25 | 1 | 2 | 1
+d: Сливочная полента на завтрак.
+i: corn_grits 100g, milk 300ml, water 200ml, butter 15g, cheese 40g, salt
+- Варите крупу в молоке с водой 15 минут, помешивая. ~15
+- Добавьте масло и сыр.
+
+=== quick-noodle-bowl | Лапша с яйцом и шпинатом | main | Азиатская | 15 | 1 | 1 | 1 | fast
+d: Миска лапши за 15 минут.
+i: egg_noodles 100g, broth 400ml, eggs 1pcs, spinach 40g, soy_sauce 1tbsp, sesame_oil 0.5tsp, spring_onion 5g
+- Доведите бульон с соевым соусом до кипения.
+- Отварите лапшу в бульоне 4 минуты, вбейте яйцо и добавьте шпинат. ~4
+
+=== gnocchi-tomato | Ньокки в томатном соусе | main | Итальянская | 20 | 1 | 2 | 1 | fast
+d: Ньокки с томатами, моцареллой и базиликом.
+i: potato 400g, flour 120g, eggs 1pcs, passata 300g, mozzarella 100g, basil 5g, olive_oil 2tbsp, garlic 1clove, salt
+- Приготовьте ньокки (или используйте готовые) и отварите. ~3
+- Прогрейте соус с чесноком 8 минут. ~8
+- Смешайте, добавьте моцареллу и базилик.
+
+=== pasta-carbonara-mushroom | Паста с беконом и грибами в сливках | main | Итальянская | 25 | 1 | 2 | 2
+d: Сливочная паста с беконом и шампиньонами.
+i: pasta 250g, bacon 100g, mushrooms 200g, cream 200ml, parmesan 40g, garlic 1clove, black_pepper, salt
+- Обжарьте бекон и грибы 8 минут. ~8
+- Влейте сливки с чесноком, уварите 3 минуты. ~3
+- Смешайте с пастой и пармезаном.
+
+=== pilaf-mushroom | Плов с грибами | main | Узбекская | 60 | 1 | 4 | 1
+d: Постный плов с шампиньонами и нутом.
+i: rice 400g, mushrooms 400g, carrot 400g, onion 150g, chickpeas 120g, veg_oil 100ml, cumin 1tsp, barberry 1tbsp, garlic 1pcs, salt, water 600ml
+- Обжарьте лук и грибы 10 минут, добавьте морковь на 8 минут. ~18
+- Добавьте нут, специи, воду, чеснок, тушите 10 минут. ~10
+- Выложите рис, выпарите воду, томите под крышкой 25 минут. ~25

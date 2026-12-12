@@ -1,0 +1,236 @@
+# Детское меню и полезные блюда
+
+=== kids-mini-pizza | Мини-пиццы на лаваше | snack | Интернациональная | 15 | 1 | 4 | 1 | kids fast
+d: Быстрые пиццы, которые ребёнок соберёт сам.
+i: pita 2pcs, passata 80g, cheese 100g, ham 60g, cherry_tomato 80g, oregano 1pinch
+- Нарежьте лаваш кругами, смажьте соусом.
+- Разложите сыр, ветчину и черри.
+- Запекайте при 200 °C 8 минут. ~8
+
+=== kids-chicken-soup-stars | Суп со звёздочками | soup | Интернациональная | 40 | 1 | 4 | 1 | kids
+d: Лёгкий куриный суп с макаронами-звёздочками.
+i: chicken_breast 250g, potato 200g, carrot 80g, pasta 60g, dill 5g, salt, water 1500ml
+- Отварите курицу 20 минут и нарежьте. ~20
+- Добавьте картофель и морковь, через 10 минут — макароны. ~10
+- Варите 7 минут. ~7
+
+=== kids-fish-fingers | Рыбные палочки | main | Британская | 30 | 1 | 4 | 1 | kids
+d: Хрустящие палочки из трески без костей.
+i: cod 400g, eggs 1pcs, breadcrumbs 80g, flour 30g, veg_oil 2tbsp, lemon 0.5pcs, salt
+- Нарежьте рыбу брусочками, посолите.
+- Панируйте и сбрызните маслом.
+- Запекайте при 220 °C 15 минут. ~15
+
+=== kids-cheesy-potato | Картофельные смайлики | side | Интернациональная | 40 | 1 | 4 | 1 | kids
+d: Весёлые картофельные лепёшки с лицами.
+i: potato 600g, cornstarch 40g, cheese 40g, salt, veg_oil 2tbsp
+- Отварите картофель и разомните с крахмалом, сыром и солью. ~20
+- Раскатайте 1 см, вырежьте кружки, нарисуйте глаза и улыбку соломинкой и ложкой.
+- Запекайте при 210 °C 18 минут. ~18
+
+=== kids-pasta-sauce-hidden-veg | Паста с «секретным» овощным соусом | main | Интернациональная | 30 | 1 | 4 | 1 | kids healthy
+d: Томатный соус с пробитыми морковью, кабачком и перцем.
+i: pasta 300g, passata 300g, carrot 100g, zucchini 100g, bell_pepper 100g, onion 60g, olive_oil 2tbsp, cheese 40g, salt
+- Обжарьте мелко нарезанные овощи 8 минут. ~8
+- Добавьте томаты и тушите 10 минут, пробейте блендером. ~10
+- Смешайте с пастой и сыром.
+
+=== kids-meat-patties-veg | Мясные котлетки с кабачком | main | Русская | 35 | 1 | 4 | 1 | kids healthy
+d: Сочные котлетки с овощами внутри.
+i: turkey 400g, zucchini 150g, onion 60g, eggs 1pcs, oats 30g, salt, veg_oil 1tbsp
+- Натрите кабачок и отожмите, смешайте с фаршем, луком, яйцом и хлопьями.
+- Сформируйте маленькие котлеты.
+- Запекайте при 190 °C 22 минуты. ~22
+
+=== kids-fruit-pops | Фруктовое мороженое на палочке | dessert | Интернациональная | 10 | 1 | 6 | 1 | kids healthy
+d: Йогурт и фрукты в формочках.
+i: yogurt 300g, strawberry 150g, banana 100g, honey 20g
+- Пробейте фрукты с йогуртом и мёдом.
+- Разлейте по формам и заморозьте 5 часов.
+
+=== kids-oat-cookies-banana | Печенье из банана и овсянки | dessert | Интернациональная | 25 | 1 | 12 | 1 | kids healthy
+d: Печенье без сахара из двух ингредиентов.
+i: banana 200g, oats 150g, raisins 30g, cinnamon 1pinch
+- Разомните бананы, смешайте с хлопьями, изюмом и корицей.
+- Выложите ложкой и выпекайте при 180 °C 15 минут. ~15
+
+=== kids-pancake-faces | Оладушки-мордочки | breakfast | Интернациональная | 20 | 1 | 2 | 1 | kids
+d: Оладьи, украшенные фруктами в виде мордочек.
+i: flour 100g, kefir 150ml, eggs 1pcs, sugar 15g, baking_soda 2g, banana 60g, blueberry 30g, strawberry 50g, veg_oil 1tbsp
+- Пожарьте оладьи по 2 минуты с каждой стороны. ~4
+- Выложите банан, ягоды и клубнику в виде глаз, носа и улыбки.
+
+=== kids-rice-balls | Рисовые шарики с курицей | main | Японская | 30 | 1 | 3 | 1 | kids
+d: Маленькие онигири с курицей для ланч-бокса.
+i: rice 200g, chicken_breast 150g, carrot 40g, soy_sauce 1tsp, seaweed 1pcs, salt
+- Отварите рис. ~15
+- Обжарьте мелкую курицу с морковью и соевым соусом. ~6
+- Смешайте с рисом и скатайте шарики, оберните полосками нори.
+
+=== kids-carrot-muffins | Морковные маффины | baking | Интернациональная | 35 | 1 | 10 | 1 | kids healthy
+d: Мягкие кексы с морковью и яблоком.
+i: flour 180g, carrot 150g, apple 100g, eggs 2pcs, honey 60g, veg_oil 60ml, baking_powder 8g, cinnamon 1tsp
+- Натрите морковь и яблоко.
+- Смешайте с яйцами, мёдом и маслом, вмешайте муку с разрыхлителем и корицей.
+- Выпекайте при 180 °C 22 минуты. ~22
+
+=== kids-cottage-cheese-balls | Творожные шарики в духовке | dessert | Русская | 30 | 1 | 4 | 1 | kids
+d: Нежные шарики из творога без жарки.
+i: cottage_cheese 300g, eggs 1pcs, semolina 40g, sugar 30g, vanilla 1pinch, coconut_flakes 20g
+- Смешайте творог, яйцо, манку, сахар и ваниль.
+- Скатайте шарики и обваляйте в кокосе.
+- Запекайте при 180 °C 20 минут. ~20
+
+=== kids-broccoli-bites | Брокколи-наггетсы | snack | Интернациональная | 30 | 1 | 4 | 1 | kids healthy
+d: Котлетки из брокколи с сыром.
+i: broccoli 300g, cheese 60g, eggs 1pcs, breadcrumbs 40g, salt
+- Бланшируйте брокколи и мелко порубите. ~3
+- Смешайте с сыром, яйцом и сухарями, сформируйте наггетсы.
+- Запекайте при 200 °C 18 минут. ~18
+
+=== kids-chicken-pasta-bake | Запеканка с пастой и курицей | main | Интернациональная | 40 | 1 | 4 | 1 | kids
+d: Мягкая запеканка для детей.
+i: pasta 250g, chicken_breast 250g, milk 300ml, eggs 2pcs, cheese 80g, peas 80g, salt
+- Отварите пасту и курицу. ~15
+- Смешайте с горошком, залейте молоком с яйцами, посыпьте сыром.
+- Запекайте при 180 °C 25 минут. ~25
+
+=== kids-smoothie-oats | Смузи с овсянкой и бананом | drink | Интернациональная | 5 | 1 | 1 | 1 | kids healthy fast
+d: Сытный завтрак в стакане.
+i: banana 100g, oats 20g, milk 200ml, yogurt 50g, cinnamon 1pinch
+- Пробейте всё в блендере.
+
+=== healthy-chicken-bowl | Боул с курицей и булгуром | main | Интернациональная | 30 | 1 | 2 | 2 | healthy
+d: Курица, булгур, овощи и йогуртовый соус.
+i: chicken_breast 300g, bulgur 100g, cucumber 120g, cherry_tomato 120g, spinach 40g, yogurt 80g, garlic 1clove, lemon 0.5pcs, olive_oil 1tbsp, paprika 0.5tsp, salt
+- Залейте булгур кипятком на 15 минут. ~15
+- Обжарьте курицу с паприкой 10 минут. ~10
+- Соберите миски с йогуртом, чесноком и лимоном.
+
+=== healthy-turkey-zucchini-boats | Кабачки с индейкой | main | Интернациональная | 40 | 1 | 2 | 2 | healthy
+d: Лодочки из кабачка с фаршем из индейки и томатами.
+i: zucchini 600g, turkey 300g, onion 60g, tomato 150g, cheese 40g, garlic 1clove, salt
+- Выньте мякоть кабачков, обжарьте её с фаршем и луком 10 минут. ~10
+- Начините, посыпьте сыром и запекайте при 200 °C 20 минут. ~20
+
+=== healthy-salmon-quinoa | Лосось с киноа и шпинатом | main | Интернациональная | 25 | 1 | 2 | 3 | healthy
+d: Омега-3, белок и клетчатка на одной тарелке.
+i: salmon 300g, quinoa 120g, spinach 80g, lemon 0.5pcs, olive_oil 1tbsp, garlic 1clove, salt
+- Отварите киноа. ~15
+- Запеките лосось 12 минут. ~12
+- Обжарьте шпинат с чесноком и соберите тарелку.
+
+=== healthy-buddha-bowl | Будда-боул | main | Интернациональная | 35 | 1 | 2 | 2 | healthy
+d: Батат, нут, капуста, авокадо и тахини.
+i: sweet_potato 300g, chickpeas 200g, kale 80g, avocado 1pcs, quinoa 80g, tahini 2tbsp, lemon 0.5pcs, olive_oil 1tbsp, paprika 0.5tsp, salt
+- Запеките батат и нут с паприкой 25 минут. ~25
+- Отварите киноа. ~15
+- Соберите миски, полейте тахини.
+
+=== healthy-egg-white-omelette | Белковый омлет со шпинатом | breakfast | Интернациональная | 10 | 1 | 1 | 1 | healthy fast
+d: Лёгкий омлет из белков с зеленью.
+i: eggs 4pcs, spinach 40g, cherry_tomato 60g, feta 20g, olive_oil 1tsp, salt
+- Отделите белки (желтки используйте в другом блюде).
+- Влейте взбитые белки на сковороду, добавьте шпинат и черри.
+- Готовьте под крышкой 4 минуты, посыпьте фетой. ~4
+
+=== healthy-cod-steam | Треска на пару с овощами | main | Интернациональная | 25 | 1 | 2 | 2 | healthy
+d: Диетический ужин.
+i: cod 400g, broccoli 200g, carrot 100g, lemon 0.5pcs, dill 5g, olive_oil 1tbsp, salt
+- Готовьте рыбу и овощи на пару 12 минут. ~12
+- Полейте маслом с лимоном и укропом.
+
+=== healthy-lentil-stew | Рагу из чечевицы с овощами | main | Интернациональная | 40 | 1 | 4 | 1 | healthy
+d: Сытное постное рагу.
+i: green_lentils 250g, carrot 150g, onion 100g, celery 80g, chopped_tomatoes 400g, garlic 2clove, cumin 1tsp, olive_oil 2tbsp, spinach 80g, salt, water 700ml
+- Обжарьте овощи 6 минут. ~6
+- Добавьте чечевицу, томаты, зиру и воду, тушите 25 минут. ~25
+- Вмешайте шпинат.
+
+=== healthy-chicken-salad-yogurt | Куриный салат на йогурте | salad | Интернациональная | 20 | 1 | 2 | 1 | healthy
+d: Курица, сельдерей, яблоко и йогурт вместо майонеза.
+i: chicken_breast 250g, celery 80g, apple 100g, yogurt 100g, mustard 1tsp, lettuce 60g, salt
+- Отварите курицу 20 минут. ~20
+- Нарежьте с сельдереем и яблоком, заправьте йогуртом с горчицей.
+
+=== healthy-oat-pancakes-cottage | Сырники из творога и овсянки без сахара | breakfast | Интернациональная | 25 | 1 | 2 | 1 | healthy
+d: Белковые сырники с минимумом жира.
+i: cottage_cheese 300g, eggs 1pcs, oats 40g, banana 60g, veg_oil 1tsp, yogurt 60g
+- Измельчите хлопья, смешайте с творогом, яйцом и бананом.
+- Обжарьте на слегка смазанной сковороде под крышкой по 4 минуты. ~8
+
+=== healthy-veg-soup-detox | Зелёный овощной суп | soup | Интернациональная | 25 | 1 | 4 | 1 | healthy
+d: Брокколи, кабачок, шпинат и горошек.
+i: broccoli 250g, zucchini 250g, spinach 100g, peas 100g, onion 80g, garlic 1clove, broth 1000ml, olive_oil 1tbsp, lemon 0.5pcs, salt
+- Обжарьте лук с чесноком 3 минуты. ~3
+- Добавьте овощи и бульон, варите 12 минут. ~12
+- Пробейте со шпинатом и лимоном.
+
+=== healthy-baked-apple-oat | Запечённые яблоки с овсянкой | dessert | Интернациональная | 30 | 1 | 2 | 1 | healthy
+d: Десерт без сахара.
+i: apple 300g, oats 30g, walnuts 20g, honey 10g, cinnamon 1pinch
+- Выньте сердцевину яблок.
+- Наполните смесью хлопьев, орехов, мёда и корицы.
+- Запекайте при 180 °C 25 минут. ~25
+
+=== healthy-shrimp-zoodles | Креветки с «лапшой» из кабачка | main | Интернациональная | 15 | 1 | 2 | 3 | healthy fast
+d: Низкоуглеводное блюдо.
+i: zucchini 500g, shrimp 300g, garlic 2clove, cherry_tomato 100g, olive_oil 1tbsp, lemon 0.5pcs, chili_flakes 1pinch, salt
+- Нарежьте кабачки длинной соломкой.
+- Обжарьте креветки с чесноком 3 минуты, добавьте черри и кабачок на 2 минуты. ~5
+- Сбрызните лимоном.
+
+=== healthy-chia-yogurt | Йогурт с чиа и киви | breakfast | Интернациональная | 5 | 1 | 1 | 1 | healthy fast
+d: Перекус с клетчаткой.
+i: yogurt 200g, chia 10g, kiwi 75g, honey 5g
+- Смешайте йогурт с чиа, дайте постоять 10 минут. ~10
+- Добавьте киви и мёд.
+
+=== healthy-turkey-wrap | Ролл с индейкой и овощами | main | Интернациональная | 15 | 1 | 1 | 1 | healthy fast
+d: Цельнозерновой лаваш, индейка, овощи, хумус.
+i: pita 1pcs, turkey 120g, cucumber 60g, lettuce 30g, tomato 60g, chickpeas 60g, tahini 1tbsp, lemon 0.25pcs, salt
+- Обжарьте индейку полосками 6 минут. ~6
+- Намажьте лаваш пюре из нута с тахини и лимоном.
+- Выложите индейку и овощи, сверните.
+
+=== healthy-cauliflower-rice | Рис из цветной капусты с овощами | side | Интернациональная | 15 | 1 | 2 | 1 | healthy fast
+d: Низкоуглеводный «рис».
+i: cauliflower 500g, peas 60g, carrot 60g, eggs 1pcs, soy_sauce 1tbsp, veg_oil 1tbsp, spring_onion 10g
+- Измельчите капусту в блендере до крупинок.
+- Обжарьте с морковью и горошком 6 минут. ~6
+- Добавьте яйцо и соевый соус.
+
+=== healthy-beef-salad-buckwheat | Тёплый салат с гречкой и говядиной | salad | Русская | 30 | 1 | 2 | 2 | healthy
+d: Гречка, говядина, огурец и руккола.
+i: buckwheat 100g, beef_steak 200g, cucumber 120g, arugula 40g, cherry_tomato 100g, soy_sauce 1tbsp, olive_oil 1tbsp, lemon 0.5pcs
+- Отварите гречку. ~15
+- Обжарьте говядину 6 минут и нарежьте. ~6
+- Смешайте с овощами и заправкой.
+
+=== healthy-tuna-steak | Стейк из тунца | main | Интернациональная | 15 | 2 | 2 | 3 | healthy
+d: Тунец с кунжутной корочкой, розовый внутри.
+opt done Прожарка: rare Розовый (по 1 мин) * / medium Средний (по 2 мин) / well Полный (по 3 мин)
+i: tuna 400g, sesame 2tbsp, soy_sauce 2tbsp, veg_oil 1tbsp, lime 0.5pcs, salt
+- Посолите тунец и обваляйте в кунжуте.
+- Обжарьте на раскалённой сковороде {done|по 1 минуте|по 2 минуты|по 3 минуты} с каждой стороны. ~done(2,4,6)
+- Нарежьте и подавайте с соевым соусом и лаймом.
+
+=== healthy-greek-yogurt-chicken | Запечённая курица в йогурте | main | Интернациональная | 45 | 1 | 4 | 1 | healthy
+d: Курица в йогурте с чесноком и травами — сочно и без масла.
+i: chicken_breast 700g, yogurt 200g, garlic 3clove, lemon 1pcs, paprika 1tsp, oregano 1tsp, salt
+- Замаринуйте курицу в йогурте с чесноком и специями на 1 час. ~60
+- Запекайте при 200 °C 25 минут. ~25
+
+=== healthy-mushroom-buckwheat-soup | Гречневый суп с грибами | soup | Русская | 40 | 1 | 4 | 1 | healthy
+d: Лёгкий постный суп.
+i: buckwheat 80g, mushrooms 250g, potato 200g, carrot 80g, onion 80g, veg_oil 1tbsp, dill 10g, salt, water 1500ml
+- Обжарьте грибы с луком и морковью 8 минут. ~8
+- Добавьте в кипящую воду картофель и гречку, варите 15 минут. ~15
+- Добавьте зажарку и укроп.
+
+=== healthy-cottage-cheese-casserole | Запеканка из творога без муки | dessert | Русская | 45 | 1 | 4 | 1 | healthy
+d: Творог, яйца, немного манки и ягоды.
+i: cottage_cheese 500g, eggs 3pcs, semolina 30g, yogurt 100g, honey 30g, blueberry 100g
+- Смешайте творог, яйца, манку, йогурт и мёд.
+- Добавьте ягоды, выложите в форму.
+- Запекайте при 180 °C 35 минут. ~35

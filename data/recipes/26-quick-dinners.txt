@@ -1,0 +1,210 @@
+# Быстрые ужины на каждый день
+
+=== one-pan-chicken-rice | Курица с рисом в одной сковороде | main | Интернациональная | 40 | 1 | 4 | 1
+d: Минимум посуды: всё готовится вместе.
+i: chicken_thighs 600g, rice 250g, onion 100g, bell_pepper 150g, garlic 2clove, paprika 1tsp, turmeric 0.5tsp, broth 550ml, peas 80g, veg_oil 2tbsp, salt
+- Обжарьте курицу до корочки, отложите. ~8
+- Обжарьте лук, перец, чеснок и специи, добавьте рис на 1 минуту. ~5
+- Влейте бульон, выложите курицу, томите под крышкой 18 минут, добавьте горошек. ~20
+
+=== sheet-pan-sausages | Колбаски с овощами на противне | main | Интернациональная | 40 | 1 | 4 | 1
+d: Ужин на одном противне.
+i: sausages 6pcs, potato 500g, bell_pepper 200g, red_onion 100g, zucchini 200g, olive_oil 3tbsp, paprika 1tsp, dried_herbs 1tsp, salt
+- Нарежьте овощи, смешайте с маслом и специями.
+- Выложите с колбасками на противень.
+- Запекайте при 210 °C 30 минут. ~30
+
+=== egg-fried-noodles | Лапша с яйцом и луком | main | Азиатская | 15 | 1 | 1 | 1 | fast
+d: Быстрый ужин из пачки лапши.
+i: egg_noodles 100g, eggs 2pcs, spring_onion 15g, soy_sauce 1tbsp, sesame_oil 0.5tsp, veg_oil 1tbsp
+- Отварите лапшу. ~4
+- Пожарьте яйца хлопьями, добавьте лапшу и соус, обжарьте 2 минуты. ~2
+
+=== quesadilla-chicken-quick | Лаваш с курицей и сыром на сковороде | main | Мексиканская | 15 | 1 | 2 | 1 | fast
+d: Хрустящий лаваш с начинкой за 15 минут.
+i: pita 2pcs, chicken_breast 200g, cheese 100g, tomato 80g, spring_onion 10g, veg_oil 1tsp
+- Обжарьте курицу 8 минут, нарежьте. ~8
+- Сложите лаваш конвертом с курицей, сыром и помидором.
+- Обжарьте по 2 минуты с каждой стороны. ~4
+
+=== beef-noodle-stir | Лапша с говядиной и брокколи | main | Китайская | 20 | 1 | 2 | 2 | fast
+d: Ужин из вока за 20 минут.
+i: egg_noodles 200g, beef_steak 200g, broccoli 150g, garlic 2clove, soy_sauce 3tbsp, oyster_sauce 1tbsp, honey 1tsp, veg_oil 2tbsp
+- Отварите лапшу. ~4
+- Обжарьте говядину 2 минуты, добавьте брокколи на 3 минуты. ~5
+- Добавьте лапшу и соусы.
+
+=== baked-salmon-potatoes | Лосось с картофелем на противне | main | Европейская | 40 | 1 | 2 | 3 | healthy
+d: Всё вместе в духовке.
+i: salmon 350g, potato 400g, asparagus 150g, lemon 0.5pcs, olive_oil 2tbsp, garlic 1clove, dill 5g, salt
+- Запекайте картофель дольками 20 минут при 210 °C. ~20
+- Добавьте лосось и спаржу, запекайте 12 минут. ~12
+- Сбрызните лимоном, посыпьте укропом.
+
+=== pasta-sausage-tomato | Паста с колбасками и томатами | main | Итальянская | 25 | 1 | 3 | 1
+d: Сытная паста из простых продуктов.
+i: pasta 300g, sausages 4pcs, chopped_tomatoes 400g, onion 80g, garlic 2clove, olive_oil 1tbsp, parmesan 30g, chili_flakes 1pinch, salt
+- Обжарьте колбаски кружками и лук 6 минут. ~6
+- Добавьте томаты и чеснок, тушите 10 минут. ~10
+- Смешайте с пастой и сыром.
+
+=== shakshuka-beans | Яйца в томатах с фасолью | main | Интернациональная | 20 | 1 | 2 | 1 | fast
+d: Белковый ужин из консервов.
+i: eggs 4pcs, canned_beans 200g, chopped_tomatoes 300g, onion 60g, garlic 1clove, paprika 1tsp, olive_oil 1tbsp, salt
+- Обжарьте лук и чеснок, добавьте томаты, фасоль и паприку на 8 минут. ~8
+- Вбейте яйца и готовьте под крышкой 6 минут. ~6
+
+=== chicken-fajita-pan | Курица фахитас на противне | main | Мексиканская | 30 | 1 | 4 | 2
+d: Всё в духовке, затем — в лепёшки.
+i: chicken_breast 500g, bell_pepper 300g, onion 150g, cumin 1tsp, paprika 1tsp, garlic 2clove, lime 1pcs, olive_oil 2tbsp, tortilla 8pcs, sour_cream 80g, salt
+- Нарежьте всё полосками, смешайте со специями и маслом.
+- Запекайте при 220 °C 20 минут. ~20
+- Сбрызните лаймом и подавайте в тортильях.
+
+=== tuna-melt | Тосты с тунцом и сыром | main | Американская | 15 | 1 | 2 | 1 | fast
+d: Горячие бутерброды с тунцом.
+i: bread 4pcs, tuna_can 150g, mayonnaise 40g, red_onion 20g, cheese 80g, pickles 30g
+- Смешайте тунец с майонезом, луком и огурцом.
+- Выложите на хлеб, посыпьте сыром.
+- Запекайте при 200 °C 8 минут. ~8
+
+=== pork-cabbage-stir | Свинина с капустой на сковороде | main | Азиатская | 20 | 1 | 3 | 1 | fast
+d: Капуста, свинина и соевый соус — 20 минут.
+i: pork 300g, cabbage 400g, garlic 2clove, ginger 10g, soy_sauce 3tbsp, chili_flakes 0.5tsp, veg_oil 2tbsp
+- Обжарьте свинину полосками 4 минуты. ~4
+- Добавьте капусту, чеснок и имбирь, жарьте 5 минут. ~5
+- Добавьте соевый соус и перец.
+
+=== gnocchi-pan | Ньокки со шпинатом и сливками | main | Итальянская | 15 | 1 | 2 | 1 | fast
+d: Готовые ньокки за 15 минут.
+i: potato 400g, flour 120g, eggs 1pcs, spinach 80g, cream 150ml, parmesan 30g, garlic 1clove, butter 15g
+- Отварите ньокки 2 минуты (или используйте готовые). ~2
+- Обжарьте на масле до румяности 4 минуты. ~4
+- Добавьте чеснок, шпинат и сливки, посыпьте сыром.
+
+=== chicken-curry-quick-coconut | Кокосовая курица с рисом | main | Тайская | 25 | 1 | 3 | 1 | fast
+d: Мягкое карри за 25 минут.
+i: chicken_breast 400g, coconut_milk 300ml, curry_paste 1tbsp, spinach 60g, lime 0.5pcs, rice 200g, veg_oil 1tbsp, fish_sauce 1tsp
+- Отварите рис. ~15
+- Обжарьте курицу, добавьте пасту и кокосовое молоко на 8 минут. ~8
+- Вмешайте шпинат, сбрызните лаймом.
+
+=== salmon-pasta-spinach | Паста с лососем и шпинатом | main | Итальянская | 20 | 1 | 2 | 3 | fast
+d: Сливочная паста с лососем.
+i: pasta 200g, salmon 200g, spinach 60g, cream 150ml, lemon 0.5pcs, garlic 1clove, salt
+- Отварите пасту. ~10
+- Обжарьте лосось кубиками 3 минуты, добавьте чеснок, сливки и шпинат. ~4
+- Смешайте с пастой, сбрызните лимоном.
+
+=== egg-veg-frittata-quick | Омлет с остатками овощей | main | Интернациональная | 15 | 1 | 2 | 1 | fast
+d: Ужин «из того, что осталось».
+i: eggs 4pcs, bell_pepper 80g, onion 50g, spinach 40g, cheese 40g, veg_oil 1tbsp, salt
+- Обжарьте овощи 4 минуты. ~4
+- Залейте яйцами, посыпьте сыром и готовьте под крышкой 6 минут. ~6
+
+=== pita-pizza | Пицца на пите | main | Интернациональная | 15 | 1 | 2 | 1 | fast kids
+d: Быстрая пицца на готовых лепёшках.
+i: pita 2pcs, passata 80g, mozzarella 100g, salami 50g, olives 20g, oregano 1pinch
+- Смажьте питу соусом, посыпьте сыром, выложите колбасу и оливки.
+- Запекайте при 220 °C 8 минут. ~8
+
+=== ramen-upgrade | Рамен «быстрого приготовления» по-домашнему | main | Японская | 10 | 1 | 1 | 1 | fast
+d: Как превратить пачку лапши в нормальный ужин.
+i: ramen_noodles 80g, eggs 1pcs, spinach 30g, spring_onion 5g, soy_sauce 1tsp, sesame_oil 0.5tsp, water 450ml
+- Сварите лапшу 3 минуты, в последнюю минуту — шпинат. ~3
+- Вбейте яйцо и снимите с огня через 1 минуту. ~1
+- Добавьте соевый соус, масло и лук.
+
+=== chicken-cutlet-salad | Куриная отбивная с салатом | main | Европейская | 25 | 1 | 2 | 1
+d: Тонкая отбивная в сухарях и свежий салат.
+i: chicken_breast 300g, eggs 1pcs, breadcrumbs 50g, veg_oil 3tbsp, lettuce 80g, cherry_tomato 100g, lemon 0.5pcs, olive_oil 1tbsp, salt
+- Отбейте и панируйте курицу.
+- Обжарьте по 3 минуты с каждой стороны. ~6
+- Подавайте с салатом и лимоном.
+
+=== tortellini-broth | Тортеллини в бульоне | soup | Итальянская | 15 | 1 | 2 | 2 | fast
+d: Пельмешки в горячем бульоне с пармезаном.
+i: broth 800ml, flour 120g, eggs 1pcs, ricotta 100g, parmesan 30g, spinach 40g
+- Слепите тортеллини с рикоттой (или используйте готовые).
+- Варите в бульоне 4 минуты, добавьте шпинат и пармезан. ~4
+
+=== korean-beef-rice | Корейская говядина с рисом | main | Корейская | 20 | 1 | 2 | 2 | fast
+d: Фарш в сладком соевом соусе с имбирём.
+i: beef_mince 300g, soy_sauce 3tbsp, brown_sugar 1tbsp, garlic 2clove, ginger 10g, sesame_oil 1tsp, rice 150g, spring_onion 10g, sesame 1tsp
+- Отварите рис. ~15
+- Обжарьте фарш 6 минут, добавьте соус, чеснок и имбирь. ~6
+- Подавайте с рисом и луком.
+
+=== zucchini-fritters-dinner | Кабачковые котлеты с фаршем | main | Русская | 30 | 1 | 4 | 1
+d: Оладьи из кабачка с мясом.
+i: zucchini 500g, beef_mince 250g, eggs 1pcs, flour 60g, onion 60g, dill 5g, veg_oil 3tbsp, salt
+- Натрите кабачок, отожмите и смешайте с фаршем, яйцом, мукой и луком.
+- Жарьте по 4 минуты с каждой стороны под крышкой. ~8
+
+=== chicken-quesadilla-bowl | Рис с курицей, кукурузой и сыром | main | Мексиканская | 25 | 1 | 2 | 1
+d: Тёплая миска в мексиканском стиле.
+i: rice 150g, chicken_breast 250g, corn 100g, canned_beans 100g, cheese 50g, paprika 1tsp, cumin 0.5tsp, lime 0.5pcs, salt
+- Отварите рис. ~15
+- Обжарьте курицу со специями 8 минут. ~8
+- Смешайте всё и посыпьте сыром.
+
+=== lazy-vareniki | Ленивые вареники | main | Украинская | 25 | 1 | 3 | 1 | kids fast
+d: Творожные галушки со сметаной.
+i: cottage_cheese 400g, eggs 1pcs, flour 100g, sugar 20g, salt, butter 20g, sour_cream 80g
+- Смешайте творог, яйцо, сахар, соль и муку.
+- Раскатайте колбаски, нарежьте кусочками.
+- Варите 3 минуты после всплытия, подавайте с маслом и сметаной. ~4
+
+=== hot-sandwich-mushroom | Горячий бутерброд с грибами | snack | Европейская | 15 | 1 | 2 | 1 | fast
+d: Шампиньоны, сыр и хлеб в духовке.
+i: bread 4pcs, mushrooms 150g, onion 40g, cheese 60g, butter 10g, salt
+- Обжарьте грибы с луком 5 минут. ~5
+- Выложите на хлеб, посыпьте сыром и запекайте 6 минут при 200 °C. ~6
+
+=== shrimp-fried-rice | Жареный рис с креветками | main | Китайская | 20 | 1 | 2 | 2 | fast
+d: Рис из вчерашнего риса с креветками и яйцом.
+i: rice 200g, shrimp 200g, eggs 2pcs, peas 60g, carrot 50g, soy_sauce 2tbsp, garlic 1clove, veg_oil 2tbsp, spring_onion 10g
+- Обжарьте креветки 2 минуты, отложите. ~2
+- Обжарьте яйца, овощи и рис 5 минут. ~5
+- Верните креветки и добавьте соус.
+
+=== quinoa-veg-pan | Киноа с овощами и фетой | main | Средиземноморская | 25 | 1 | 2 | 1 | healthy
+d: Тёплая киноа с цукини и томатами.
+i: quinoa 120g, zucchini 200g, cherry_tomato 150g, feta 60g, garlic 1clove, olive_oil 1tbsp, basil 5g, salt
+- Отварите киноа. ~15
+- Обжарьте овощи с чесноком 5 минут. ~5
+- Смешайте, посыпьте фетой и базиликом.
+
+=== mince-potato-pan | Картошка с фаршем на сковороде | main | Русская | 35 | 1 | 4 | 1 | kids
+d: Сытный ужин без хлопот.
+i: potato 700g, beef_mince 400g, onion 100g, veg_oil 3tbsp, dill 10g, salt, black_pepper
+- Обжарьте картофель брусками 12 минут. ~12
+- Отдельно обжарьте фарш с луком 10 минут. ~10
+- Соедините и жарьте 5 минут, посыпьте укропом. ~5
+
+=== baked-chicken-wings-honey-garlic | Крылышки в медово-чесночном соусе | main | Американская | 45 | 1 | 3 | 1
+d: Липкие сладкие крылья.
+i: chicken_wings 800g, honey 3tbsp, garlic 4clove, soy_sauce 2tbsp, butter 20g, salt
+- Запекайте крылья при 220 °C 35 минут. ~35
+- Прогрейте мёд с чесноком, соевым соусом и маслом, смешайте с крыльями.
+
+=== lentil-pasta | Паста с чечевицей и томатами | main | Итальянская | 30 | 1 | 3 | 1 | healthy
+d: Белковая постная паста.
+i: pasta 250g, lentils 120g, chopped_tomatoes 400g, onion 80g, garlic 2clove, olive_oil 2tbsp, basil 5g, salt
+- Отварите чечевицу 15 минут. ~15
+- Обжарьте лук и чеснок, добавьте томаты и чечевицу на 8 минут. ~8
+- Смешайте с пастой.
+
+=== fish-cakes-potato | Рыбно-картофельные котлеты | main | Британская | 35 | 1 | 4 | 1
+d: Котлеты из трески и пюре.
+i: cod 300g, potato 400g, eggs 1pcs, parsley 10g, breadcrumbs 60g, lemon 0.5pcs, veg_oil 3tbsp, salt
+- Отварите картофель и рыбу, разомните вместе с яйцом и зеленью. ~20
+- Сформируйте котлеты, обваляйте в сухарях.
+- Обжарьте по 3 минуты с каждой стороны. ~6
+
+=== stuffed-pita | Пита с начинкой из фарша | main | Ближневосточная | 30 | 1 | 4 | 1
+d: Арайес: питы с мясом, запечённые до хруста.
+i: pita 4pcs, lamb_mince 400g, onion 80g, parsley 15g, cumin 1tsp, paprika 1tsp, olive_oil 2tbsp, yogurt 100g, salt
+- Смешайте фарш с луком, зеленью и специями.
+- Наполните питы тонким слоем, смажьте маслом.
+- Запекайте при 220 °C 15 минут, подавайте с йогуртом. ~15
