@@ -79,6 +79,9 @@ services:
       - path: /fonts/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+      - path: /img/dish/*
+        name: Cache-Control
+        value: public, max-age=604800
       - path: /vendor/*
         name: Cache-Control
         value: public, max-age=31536000, immutable

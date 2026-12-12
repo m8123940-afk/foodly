@@ -5,7 +5,7 @@ import path from 'node:path';
 const dir = process.argv[2];
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const used = new Set();
-const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!['vendor', 'data', 'fonts'].includes(f.name)) walk(p); } else if (p.endsWith('.js') && !p.endsWith('icons.js')) for (const m of fs.readFileSync(p, 'utf8').matchAll(/icon\(\s*'([a-z0-9-]+)'/g)) used.add(m[1]); } };
+const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!['vendor', 'data', 'fonts'].includes(f.name)) walk(p); } else if (p.endsWith('.js') && !p.endsWith('icons.js')) for (const m of fs.readFileSync(p, 'utf8').matchAll(/(?:icon\(\s*|\bic:\s*)'([a-z0-9-]+)'/g)) used.add(m[1]); } };
 walk(path.join(root, 'web'));
 for (const m of fs.readFileSync(path.join(root, 'web/icons-extra.txt'), 'utf8').matchAll(/[a-z0-9-]+/g)) used.add(m[0]);
 const map = {}; const missing = [];

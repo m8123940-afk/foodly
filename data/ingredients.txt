@@ -310,3 +310,23 @@ ice_cream|Мороженое пломбир|dairy|-|g|lact|227 3.2 15 20 0 20 50
 rye_flour|Мука ржаная|grocery|Rye Flour|g|density=0.5;gluten|325 9 1.7 69 22 1 2|ржаная мука
 chicken_gizzards|Куриные желудки|meat|-|g|meat|94 17.7 2.1 0 0 0 69|пупки,желудочки
 beef_liver|Говяжья печень|meat|-|g|meat|135 20.4 3.6 3.9 0 0 69|печень говяжья
+# ---------- Напитки и бар
+soda_water|Газированная вода|grocery|-|ml|density=1|0 0 0 0 0 0 5|содовая,газировка,минералка
+tonic|Тоник|grocery|-|ml|density=1|34 0 0 8.8 0 8.8 12|тоник
+cola|Кола|grocery|-|ml|density=1|42 0 0 10.6 0 10.6 4|кока-кола
+ginger_ale|Имбирный эль (безалкогольный)|grocery|-|ml|density=1|34 0 0 8.8 0 8.7 7|имбирный лимонад
+grenadine|Гренадин (сироп)|grocery|-|ml|density=1.3|268 0 0 67 0 60 25|сироп гранатовый
+sugar_syrup|Сахарный сироп|grocery|-|ml|density=1.3|260 0 0 65 0 65 0|сироп
+orange_juice|Апельсиновый сок|fruit|-|ml|density=1|45 0.7 0.2 10.4 0.2 8.4 1|сок апельсиновый
+pineapple_juice|Ананасовый сок|fruit|-|ml|density=1|53 0.4 0.1 12.9 0.2 10 2|сок ананасовый
+apple_juice|Яблочный сок|fruit|-|ml|density=1|46 0.1 0.1 11.3 0.2 9.6 4|сок яблочный
+cranberry_juice|Клюквенный морс|fruit|-|ml|density=1|46 0 0.1 12.2 0.1 12 2|морс клюквенный
+tomato_juice|Томатный сок|veg|-|ml|density=1|17 0.9 0.3 3.5 0.4 2.6 250|сок томатный
+coconut_water|Кокосовая вода|fruit|-|ml|density=1|19 0.7 0.2 3.7 1.1 2.6 105|вода кокосовая
+matcha|Матча|grocery|-|g|-|324 30 5 39 39 0 6|чай матча
+hibiscus|Каркаде (чай)|grocery|-|g|-|37 0.4 0.7 7.4 0 0 6|каркаде,гибискус
+rum|Ром|spice|-|ml|density=0.95;alc|231 0 0 0 0 0 1|ром
+vodka|Водка|spice|-|ml|density=0.95;alc|231 0 0 0 0 0 1|водка
+gin|Джин|spice|-|ml|density=0.95;alc|263 0 0 0 0 0 2|джин
+tequila|Текила|spice|-|ml|density=0.95;alc|231 0 0 0 0 0 1|текила
+prosecco|Игристое вино|spice|-|ml|density=1;alc|80 0.1 0 2.6 0 1 5|шампанское,просекко
