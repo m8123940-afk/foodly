@@ -1,7 +1,8 @@
 // Страница рецепта: варианты блюда, порции, КБЖУ, ингредиенты («есть дома»), шаги с таймерами.
 import { icon } from '../icons.js';
 import { esc, mealImg, ingImg, toast, topbar, plural, emptyState } from '../lib/ui.js';
-import { RECIPE_BY_ID, DIFFICULTY, COST_LABEL, RECIPE_CATEGORIES, loadRecipe } from '../shared/recipes.js';
+import { RECIPES, RECIPE_BY_ID, DIFFICULTY, COST_LABEL, RECIPE_CATEGORIES, loadRecipe } from '../shared/recipes.js';
+import { pairDrinks } from '../shared/pairing.js';
 import { ING, SUBSTITUTES } from '../shared/ingredients.js';
 import { analyzeRecipe } from '../shared/matching.js';
 import { scale, formatQty } from '../shared/units.js';
@@ -59,7 +60,7 @@ function mount(el, r, { query, nav }) {
   const st = {
     servings: Number(query.get('s')) || (r.unit ? r.servings : get().settings.servings) || r.servings,
     tab: query.get('tab') === 'steps' ? 'steps' : 'ing',
-    choices: { ...defaultChoices(r), ...decodeChoices(query.get('o')) },
+    choices: { ...defaultChoices(r), ...decodeChoices(query.get('o')), ...(get().settings.noAlcohol && r.options?.some((o) => o.key === 'alc') ? { alc: 'none' } : {}) },
     done: new Set(),
   };
   const cat = RECIPE_CATEGORIES.find((c) => c.id === r.cat)?.name || '';
@@ -68,7 +69,7 @@ function mount(el, r, { query, nav }) {
     ${topbar(r.title, { actions: `
       <button class="icon-btn fav ${isFavorite(r.id) ? 'on' : ''}" aria-pressed="${isFavorite(r.id)}" aria-label="В избранное">${icon('bookmark', 20)}</button>
       <button class="icon-btn share" aria-label="Поделиться">${icon('share', 20)}</button>` })}
-    <div class="recipe-hero">${mealImg(r, '', 'large', true)}</div>
+    <div class="recipe-hero">${mealImg(r, '', 'large', true)}<button class="hero-3d" data-3d aria-label="Посмотреть блюдо в 3D">${icon('rotate-3d', 18)}<span>3D</span></button></div>
     <div class="recipe-head">
       <h1 class="title-serif">${esc(r.title)}</h1>
       <div class="meta">
@@ -88,12 +89,13 @@ function mount(el, r, { query, nav }) {
       <button class="qa" data-cook>${icon('play', 18)}<span>Режим готовки</span></button>
       <button class="qa" data-plan>${icon('calendar-plus', 18)}<span>В рацион</span></button>
       <button class="qa" data-chef>${icon('message-circle', 18)}<span>Спросить повара</span></button>
+      <button class="qa" data-view3d>${icon('cuboid', 18)}<span>3D-блюдо</span></button>
     </div>
     ${r.options?.length ? `<section class="opts" aria-label="Настройте блюдо">
       <div class="opts-title">${icon('sliders-horizontal', 16)} Настройте под себя</div>
       ${r.options.map((o) => `<div class="opt">
         <div class="opt-label">${esc(o.label)}</div>
-        <div class="seg" role="radiogroup" aria-label="${esc(o.label)}">${o.choices.map((c) => `<button type="button" role="radio" class="seg-btn" data-opt="${o.key}" data-val="${c.id}">${esc(c.label)}</button>`).join('')}</div>
+        <div class="seg" role="radiogroup" aria-label="${esc(o.label)}">${o.choices.filter((c) => !(o.key === 'alc' && c.id === 'alc' && get().settings.noAlcohol)).map((c) => `<button type="button" role="radio" class="seg-btn" data-opt="${o.key}" data-val="${c.id}">${esc(c.label)}</button>`).join('')}</div>
       </div>`).join('')}
     </section>` : ''}
     <div class="servings">
@@ -111,7 +113,8 @@ function mount(el, r, { query, nav }) {
       <button class="tab" role="tab" data-tab="steps">Приготовление · ${r.steps.length}</button>
     </div>
     <div class="tab-body"></div>
-    <p class="attribution">${r.img ? 'Фото: TheMealDB. ' : ''}Рецепт: редакция Foodly. КБЖУ — оценка по справочным данным.</p>
+    ${(() => { const ds = pairDrinks(r, RECIPES); return ds.length ? `<section class="pairing"><h2 class="h3">${icon('glass-water', 18)} Что выпить к блюду</h2><div class="pair-row">${ds.map((d) => `<a class="pair" href="#/recipe/${d.id}"><span class="pair-img">${mealImg(d, '', 'small')}</span><span>${esc(d.title)}</span></a>`).join('')}</div></section>` : ''; })()}
+    <p class="attribution">${r.img ? 'Фото: TheMealDB. ' : 'Изображение — 3D-модель по составу, не фото. '}Рецепт: редакция Foodly. КБЖУ — оценка по справочным данным.</p>
     <div class="cta-bar"></div>
   `;
 
@@ -227,6 +230,7 @@ function mount(el, r, { query, nav }) {
       return;
     }
     if (t.closest('[data-cook]')) { nav(cookHref()); return; }
+    if (t.closest('[data-view3d]') || t.closest('.recipe-hero [data-3d]')) { import('../lib/dishviewer.js').then(({ openDishViewer }) => { const res = resolve(r, st.choices); openDishViewer({ ...r, ingredients: res.ingredients }); }); return; }
     if (t.closest('[data-plan]')) { openPlanPicker({ rid: r.id, choices: st.choices, servings: r.unit ? st.servings / r.servings : 1 }); return; }
     if (t.closest('[data-chef]')) { nav(`chef?r=${r.id}`); return; }
     const ts = t.closest('[data-timer-start]');

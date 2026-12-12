@@ -49,6 +49,19 @@ export function render(el) {
       <p class="tiny muted">Температура в самой толстой части. Источник: USDA FSIS, безопасные минимальные температуры.</p>
     </section>
     <section class="tool-card">
+      <h2 class="h3">${icon('party-popper', 18)} Сколько готовить на гостей</h2>
+      <div class="conv"><input class="input" type="number" min="1" max="200" value="8" data-guests aria-label="Гостей"><select class="input" data-appetite aria-label="Аппетит"><option value="1">Обычный аппетит</option><option value="1.25">Большой аппетит</option><option value="0.75">Лёгкий фуршет</option></select></div>
+      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-kids> Половина гостей — дети</label>
+      <table class="tbl guests-out" aria-live="polite"></table>
+      <p class="tiny muted">Средние ресторанные нормы на человека для застолья с горячим, гарниром и салатами. Это ориентир, а не точный расчёт.</p>
+    </section>
+    <section class="tool-card">
+      <h2 class="h3">${icon('cake-slice', 18)} Пересчёт формы для выпечки</h2>
+      <div class="conv"><label class="small">В рецепте, см<input class="input" type="number" min="8" max="50" value="22" data-from></label><label class="small">У меня, см<input class="input" type="number" min="8" max="50" value="26" data-to></label></div>
+      <div class="conv-out pan-out" aria-live="polite"></div>
+      <p class="tiny muted">Для круглых форм: умножайте все продукты на коэффициент. Время выпечки при той же высоте почти не меняется.</p>
+    </section>
+    <section class="tool-card">
       <h2 class="h3">${icon('receipt', 18)} Цены из чека</h2>
       <p class="small muted">Отсканируйте QR-код своего чека — цены попадут в сравнение магазинов.</p>
       <a class="btn btn-soft" href="#/receipt">${icon('scan-line', 18)}Открыть сканер</a>
@@ -72,6 +85,18 @@ export function render(el) {
   sug.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; ingKey = b.dataset.pick; ingInput.value = ING[ingKey].name; sug.hidden = true; calc(); });
   n.addEventListener('input', calc); m.addEventListener('change', calc);
   el.addEventListener('click', (e) => { const t = e.target.closest('[data-t]'); if (t) { startTimer(Number(t.dataset.t), t.dataset.l || `Таймер ${t.dataset.t} мин`); toast(`Таймер ${t.dataset.t} мин запущен`); } });
+  // гости: нормы на взрослого (г или мл)
+  const NORMS = [['Мясо или рыба (горячее)', 220, 'г'], ['Гарнир (рис, картофель)', 180, 'г'], ['Плов (вместо горячего и гарнира)', 400, 'г'], ['Салаты', 250, 'г'], ['Хлеб, лепёшки', 100, 'г'], ['Фрукты', 250, 'г'], ['Десерт', 120, 'г'], ['Безалкогольные напитки', 750, 'мл'], ['Чай (сухой)', 4, 'г']];
+  const gIn = el.querySelector('[data-guests]'); const gApp = el.querySelector('[data-appetite]'); const gKids = el.querySelector('[data-kids]'); const gOut = el.querySelector('.guests-out');
+  const fmtQ = (v, u) => (u === 'г' && v >= 1000 ? `${(v / 1000).toFixed(1).replace('.', ',')} кг` : u === 'мл' && v >= 1000 ? `${(v / 1000).toFixed(1).replace('.', ',')} л` : `${Math.round(v)} ${u}`);
+  function guests() {
+    const n = Math.max(1, Math.min(200, Number(gIn.value) || 1)); const k = Number(gApp.value) * (gKids.checked ? 0.8 : 1);
+    gOut.innerHTML = `<tbody>${NORMS.map(([l, q, u]) => `<tr><td>${l}</td><td class="num">${fmtQ(q * n * k, u)}</td></tr>`).join('')}</tbody>`;
+  }
+  [gIn, gApp, gKids].forEach((x) => x.addEventListener('input', guests)); guests();
+  const pf = el.querySelector('[data-from]'); const pt = el.querySelector('[data-to]'); const po = el.querySelector('.pan-out');
+  function pan() { const a = Number(pf.value) || 22; const b = Number(pt.value) || 22; const kf = (b * b) / (a * a); po.innerHTML = `Коэффициент <b>×${kf.toFixed(2).replace('.', ',')}</b> — например, 3 яйца → ${(3 * kf).toFixed(1).replace('.', ',')}, 200 г муки → ${Math.round(200 * kf)} г`; }
+  [pf, pt].forEach((x) => x.addEventListener('input', pan)); pan();
   el.querySelector('[data-custom]').addEventListener('submit', (e) => {
     e.preventDefault(); const mm = Number(e.target.m.value); if (!(mm > 0 && mm <= 600)) { toast('Укажите от 1 до 600 минут'); return; }
     startTimer(mm, e.target.l.value.trim() || `Таймер ${mm} мин`); e.target.reset(); toast('Таймер запущен');

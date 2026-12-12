@@ -46,8 +46,9 @@ export function ingImg(key, cls = 'ing-img') {
 }
 
 export function mealImg(recipe, cls = '', size = 'medium', eager = false) {
-  if (!recipe.img) return dishPlaceholder(recipe, cls);
-  return imgFallbacks([`${recipe.img}/${size}`, recipe.img], recipe.title, cls, { eager });
+  // нет фото — показываем отрендеренную 3D-модель блюда (это модель по составу, а не фотография)
+  if (!recipe.img) return `<img class="${cls} dish-render" src="img/dish/${esc(recipe.id)}.webp" data-letter="${esc(recipe.title.slice(0, 1))}" alt="${esc(recipe.title)} — 3D-модель" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  return imgFallbacks([`${recipe.img}/${size}`, recipe.img, `img/dish/${recipe.id}.webp`], recipe.title, cls, { eager });
 }
 
 // Глобальный обработчик ошибок загрузки изображений (делегирование, работает для всех экранов).

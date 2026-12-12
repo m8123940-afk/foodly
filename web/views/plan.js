@@ -4,6 +4,7 @@ import { esc, toast, sheet, plural, debounce, mealImg, emptyState } from '../lib
 import { RECIPES, RECIPE_BY_ID } from '../shared/recipes.js';
 import { searchRecipes } from '../shared/search.js';
 import { passesDiet } from '../shared/matching.js';
+import { autoPlanDay } from '../shared/autoplan.js';
 import { perServing, analyzeDay, healthScore, roundNut, DAILY, GRADE_TEXT } from '../shared/nutrition.js';
 import { decodeChoices, encodeChoices } from './recipe.js';
 import {
@@ -145,7 +146,11 @@ export function render(el, { query, nav }) {
   function summary() {
     const items = dayItems(st.day);
     const target = { ...DAILY, kcal: get().plan.kcal || DAILY.kcal };
-    if (!items.length) return '';
+    if (!items.length) return `<section class="auto-cta">
+      <div class="auto-ic">${icon('sparkles', 22)}</div>
+      <div><b>Собрать день за меня</b><p class="small muted">Подберу завтрак, обед и ужин под ${get().plan.kcal || 2000} ккал с учётом ваших ограничений — без повторов с соседними днями.</p></div>
+      <button class="btn btn-primary btn-sm" data-auto>${icon('dices', 16)}Собрать</button>
+    </section>`;
     const a = analyzeDay(items, target);
     const pct = (v, t) => Math.min(100, Math.round((v / t) * 100));
     const bar = (label, v, t, unit) => `<div class="macro"><div class="macro-top"><span>${label}</span><b>${Math.round(v)} / ${t} ${unit}</b></div><div class="bar"><i style="width:${pct(v, t)}%"></i></div></div>`;
@@ -168,6 +173,7 @@ export function render(el, { query, nav }) {
       <div class="row-btns">
         <button class="btn btn-ghost btn-sm" data-shop>${icon('shopping-cart', 16)}Продукты дня в покупки</button>
         <button class="btn btn-ghost btn-sm" data-repeat>${icon('rotate-ccw', 16)}Повторить на неделю</button>
+        <button class="btn btn-ghost btn-sm" data-auto>${icon('dices', 16)}Подобрать заново</button>
       </div>
       <p class="tiny muted">Оценка по справочным данным и рекомендациям ВОЗ для взрослых. Это не медицинская рекомендация: при заболеваниях и особых диетах ориентируйтесь на врача.</p>
     </section>`;
@@ -241,6 +247,21 @@ export function render(el, { query, nav }) {
         n += want.length;
       }
       toast(`Продукты на день добавлены в покупки (${n})`, { action: { label: 'Открыть', onClick: () => nav('shopping') } });
+      return;
+    }
+    if (t.closest('[data-auto]')) {
+      const p = get().plan;
+      const avoid = new Set();
+      const base = new Date(`${st.day}T12:00:00`);
+      for (let i = -3; i <= 3; i++) if (i) { const dd = planDay(dayKey(addDays(base, i))); Object.entries(dd).forEach(([k, v]) => { if (!k.startsWith('_')) v.forEach((x) => avoid.add(x.rid)); }); }
+      const cur = planDay(st.day);
+      Object.entries(cur).forEach(([k, v]) => { if (!k.startsWith('_')) v.forEach((x) => avoid.add(x.rid)); });
+      const plan = autoPlanDay({ recipes: RECIPES, slots: p.slots.filter((x) => x.on && !cur[`_skip_${x.id}`]), kcal: p.kcal || 2000, settings: get().settings, avoid, seed: `${st.day}-${Date.now()}` });
+      for (const sl of p.slots) (cur[sl.id] || []).forEach(() => planRemove(st.day, sl.id, 0));
+      let n = 0;
+      for (const [slot, ids] of Object.entries(plan)) for (const rid of ids) { planAdd(st.day, slot, { rid }); n++; }
+      haptic.success?.();
+      toast(n ? `Подобрано ${n} ${plural(n, ['блюдо', 'блюда', 'блюд'])} под ${p.kcal || 2000} ккал. Меняйте как хотите.` : 'Не нашлось подходящих блюд — проверьте ограничения в настройках');
       return;
     }
     if (t.closest('[data-repeat]')) {

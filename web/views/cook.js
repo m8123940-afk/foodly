@@ -39,7 +39,6 @@ function mount(root, r, { query, back }) {
   const v = resolve(r, choices);
   const steps = v.steps;
   const factor = servings / r.servings;
-  const hasEgg = v.ingredients.some((x) => x.k === 'eggs' || x.k === 'quail_eggs') && /яичниц|глазун|яйц|омлет|шакшук|менемен|чирбули/i.test(r.title);
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const st = { i: Math.min(steps.length - 1, Number(query.get('step')) || 0), speak: false, listen: false, kitchen: null, mode3d: true };
   const actionOf = (s) => s.__a || (s.__a = null);
@@ -54,7 +53,9 @@ function mount(root, r, { query, back }) {
       <canvas class="stage-3d" aria-label="Анимация шага"></canvas>
       <div class="stage-2d" hidden aria-hidden="true"></div>
       <div class="stage-chip"></div>
-      <div class="stage-hint">${icon('rotate-3d', 14)}Поворачивайте сцену пальцем</div>
+      <button class="stage-full-btn" data-full aria-pressed="false" aria-label="На весь экран">${icon('maximize', 18)}</button>
+      <div class="stage-hint">${icon('rotate-3d', 14)}Пальцем — повернуть, двумя — приблизить</div>
+      <div class="stage-ings" aria-hidden="true"></div>
     </div>
     <section class="cook-card" aria-live="polite">
       <div class="cook-step-no"></div>
@@ -76,7 +77,7 @@ function mount(root, r, { query, back }) {
     import('../lib/kitchen3d.js').then(({ createKitchen, detectAction }) => {
       if (!root.isConnected) return;
       steps.forEach((s) => { s.__a = detectAction(s.t); });
-      st.kitchen = createKitchen(canvas, { reducedMotion: reduced, egg: hasEgg });
+      st.kitchen = createKitchen(canvas, { reducedMotion: reduced, recipe: { ...r, ingredients: v.ingredients } });
       draw();
     }).catch((e) => { console.error(e); use2d(); });
   } else use2d();
@@ -118,7 +119,11 @@ function mount(root, r, { query, back }) {
     const last = st.i === steps.length - 1;
     root.querySelector('[data-next]').innerHTML = last ? `${icon('check', 20)}Готово` : `Дальше${icon('chevron-right', 20)}`;
     root.querySelector('[data-prev]').disabled = st.i === 0;
-    if (st.kitchen) { st.kitchen.setAction(a); st.kitchen.setProgress(0); }
+    // если в тексте шага продуктов нет — в посуде остаётся то, что положили на прошлых шагах
+    let sceneIngs = ings;
+    for (let j = st.i - 1; !sceneIngs.length && j >= 0; j--) sceneIngs = stepIngredients(steps[j], v.ingredients);
+    if (st.kitchen) st.kitchen.setStep({ action: a, ings: sceneIngs.map((x) => x.k) });
+    root.querySelector('.stage-ings').innerHTML = ings.slice(0, 4).map((x) => `<span>${esc(ING[x.k].name)}</span>`).join('');
     if (!st.mode3d) stage2d.className = `stage-2d anim-${a}`;
     history.replaceState(null, '', `#/cook/${r.id}?s=${servings}&o=${encodeURIComponent(query.get('o') || '')}&step=${st.i}`);
   }
@@ -154,7 +159,22 @@ function mount(root, r, { query, back }) {
     root.querySelector('.cook-card').innerHTML = `<div class="cook-done">${icon('party-popper', 40)}<h2>Готово! Приятного аппетита</h2><p>«${esc(r.title)}» приготовлено.</p>
       <div class="row-btns"><a class="btn btn-primary" href="#/recipe/${r.id}">К рецепту</a><a class="btn btn-ghost dark" href="#/plan">Отметить в рационе</a></div></div>`;
     root.querySelector('.cook-nav').hidden = true;
-    st.kitchen?.setAction('serve');
+    st.kitchen?.setStep({ action: 'serve', ings: [] });
+    root.querySelector('.stage-chip').innerHTML = `${icon('sparkles', 14)}Подача`;
+    root.querySelector('.stage-ings').innerHTML = '';
+  }
+  // Полный экран: сцена на весь экран, шаг — поверх снизу
+  function toggleFull(force) {
+    const on = force ?? !root.classList.contains('full');
+    root.classList.toggle('full', on);
+    const b = root.querySelector('[data-full]'); b.setAttribute('aria-pressed', on); b.innerHTML = icon(on ? 'minimize' : 'maximize', 18);
+    const tg = window.Telegram?.WebApp;
+    try {
+      if (on) { if (tg?.requestFullscreen && tg.isVersionAtLeast?.('8.0')) tg.requestFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+      else if (tg?.exitFullscreen && tg.isFullscreen) tg.exitFullscreen(); else if (document.fullscreenElement) document.exitFullscreen?.();
+    } catch { /* не поддерживается — остаётся просто растянутая сцена */ }
+    setTimeout(() => st.kitchen?.resize?.(), 60);
+    haptic.tap();
   }
 
   // Голосовые команды
@@ -181,6 +201,7 @@ function mount(root, r, { query, back }) {
     if (e.target.closest('[data-prev]')) return go(-1);
     if (e.target.closest('[data-exit]')) return back();
     if (e.target.closest('[data-mic]')) return toggleListen();
+    if (e.target.closest('[data-full]')) return toggleFull();
     if (e.target.closest('[data-speak]')) {
       st.speak = !st.speak; e.target.closest('[data-speak]').setAttribute('aria-pressed', st.speak);
       if (st.speak) speak(steps[st.i].t); else speechSynthesis?.cancel();
@@ -193,7 +214,7 @@ function mount(root, r, { query, back }) {
   const card = root.querySelector('.cook-card');
   card.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
   card.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); sx = null; });
-  const onKey = (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+  const onKey = (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'f') toggleFull(); if (e.key === 'Escape' && root.classList.contains('full')) toggleFull(false); };
   document.addEventListener('keydown', onKey);
 
   draw();
@@ -203,5 +224,6 @@ function mount(root, r, { query, back }) {
     if (rec) { rec.onend = null; rec.stop(); }
     window.speechSynthesis?.cancel();
     st.kitchen?.dispose();
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   };
 }

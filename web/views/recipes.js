@@ -18,6 +18,8 @@ const MOODS = [
   { id: 'nopork', label: 'Без свинины', ic: 'shield-check', test: (r) => !r.hasPork },
   { id: 'kids', label: 'Детям', ic: 'baby', test: (r) => r.tags.includes('kids') },
   { id: 'custom', label: 'С настройками', ic: 'sliders-horizontal', test: (r) => r.opts > 0 },
+  { id: 'bar', label: 'Коктейли', ic: 'martini', test: (r) => r.tags.includes('cocktail') },
+  { id: 'coffee', label: 'Кофе и чай', ic: 'coffee', test: (r) => r.cat === 'drink' && (r.tags.includes('coffee') || r.tags.includes('tea') || /кофе|чай|латте|капучин|эспрессо|матча/i.test(r.title)) },
 ];
 const PAGE = 24;
 
