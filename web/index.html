@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Foodly — что приготовить из того, что есть, и где выгоднее купить продукты рядом.">
+  <title>Foodly</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/playfair-display-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://www.themealdb.com" crossorigin>
+  <link rel="modulepreload" href="shared/recipes-data.js">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="app" aria-live="polite"><div class="skeleton" style="height:320px;margin:80px 20px"></div></main>
+  <nav id="tabbar" aria-label="Основная навигация"></nav>
+  <a id="fab" class="fab" href="#/chef" aria-label="ИИ-повар" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><span>Повар</span></a>
+  <div id="timer" class="timers" role="timer" aria-live="off"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>Для работы Foodly нужен JavaScript.</noscript>
+</body>
+</html>
